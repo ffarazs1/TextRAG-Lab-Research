@@ -1,6 +1,6 @@
 # Data, model and research-output licensing review — 2026-12-05
 
-This is a source-specific distribution plan, not a claim that MIT covers external assets. Publication and the proposed evidence licence require author authorization.
+This is a source-specific distribution record. Software is MIT. On 2026-12-07 the author confirmed authority to distribute the curated numerical results, figures, opaque identifiers and sanitized manifests under CC BY-SA 4.0. Archive publication remains subject to separate approval; excluded external text, assets and weights are not relicensed.
 
 | Asset | Authoritative source / terms | Proposed distribution | Obligations / exclusions |
 |---|---|---|---|
@@ -11,8 +11,8 @@ This is a source-specific distribution plan, not a claim that MIT covers externa
 | Llama 3.1 8B | https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_1/LICENSE | No weights or model-derived prediction text | Meta Community License, attribution/notice and acceptable-use conditions; not MIT |
 | all-MiniLM-L6-v2 | https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2 — Apache-2.0 | Revision/checksums only | No weights; downstream redistribution would need licence/notices |
 | ms-marco-MiniLM reranker | https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2 — Apache-2.0 | Revision/checksums only | Configured L-6 alias/revision retained; no weights |
-| Opaque query/document/chunk IDs | Derived benchmark identifiers | Include IDs without associated text, subject to final author clearance | Attribution and source links retained; no claim of ownership of original identifiers |
-| Numeric per-query metrics, aggregate/statistical outputs, figures | Author-generated study outputs | Proposed include; separate evidence record with conservative CC BY-SA 4.0 proposal | Author must approve rights/licence; no blanket MIT relicensing; no semantic text included |
+| Opaque query/document/chunk IDs | Derived benchmark identifiers | Include IDs without associated text, with author-confirmed authority on 2026-12-07 | Attribution and source links retained; no claim of ownership of original identifiers |
+| Numeric per-query metrics, aggregate/statistical outputs, figures | Author-generated study outputs | Include in separate evidence record under author-confirmed CC BY-SA 4.0 | Author confirmed authority and licence on 2026-12-07; no blanket MIT relicensing; no semantic text included |
 | Sanitized manifests | Author-generated metadata | Include transformed copies | Original/derivative hashes distinct; remove personal locators |
 | Prediction/reference/question/context text, excerpts | Mixed dataset/model material | Withheld | Attribution/ShareAlike/model terms and privacy require separate clearance |
 | Prepared chunks/indexes | Derived from third-party text/models | Withheld | Hashes and recipes only; redistribution not assumed cleared |

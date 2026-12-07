@@ -1,0 +1,40 @@
+{
+  "creator": {
+    "family_names": "Masood",
+    "given_names": "Faraz"
+  },
+  "doi_provenance": "Reserved identifiers observed in user-supplied Zenodo draft screenshots; registration and resolution not yet verified.",
+  "evidence_archive": {
+    "concept_doi": "10.5281/zenodo.24887141",
+    "license": "CC-BY-SA-4.0",
+    "status": "RESERVED_UNPUBLISHED_DRAFT",
+    "version_doi": "10.5281/zenodo.24887142"
+  },
+  "evidence_rights": {
+    "date": "2026-12-07",
+    "scope": "Curated numerical results, figures, opaque identifiers and sanitized manifests under CC BY-SA 4.0; dataset/model text and model weights excluded.",
+    "status": "AUTHOR_CONFIRMED"
+  },
+  "github_release_status": "NOT_PUBLISHED_PENDING_SEPARATE_APPROVAL",
+  "initial_public_source_ci": {
+    "conclusion": "success",
+    "passed": 201,
+    "run_id": 47742971700,
+    "skipped": 3
+  },
+  "initial_public_source_commit": "7b63599c550a2d776d7aac57ec424a204954a59b",
+  "initial_public_source_date": "2026-12-07",
+  "prepared_date": "2026-12-07",
+  "public_tag": {
+    "name": "v0.1.0",
+    "status": "NOT_CREATED_PENDING_SEPARATE_APPROVAL"
+  },
+  "publication_date_notice": "2026-12-07 is first verified public source availability. Zenodo record publication dates must reflect actual publication, not draft creation.",
+  "repository": "https://github.com/ffarazs1/TextRAG-Lab-Research",
+  "software_archive": {
+    "concept_doi": "10.5281/zenodo.24861199",
+    "license": "MIT",
+    "status": "RESERVED_UNPUBLISHED_DRAFT",
+    "version_doi": "10.5281/zenodo.24861200"
+  }
+}

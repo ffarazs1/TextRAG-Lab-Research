@@ -60,4 +60,8 @@ Configuration/artifact identity is distinct from deterministic execution agreeme
 
 ## Availability and citation
 
-Publication candidate only. Proposed repository: `ffarazs1/TextRAG-Lab-Research`; public URL, public commit, release and DOI are PENDING author authorization and actual verification. No existing private history will be exposed. Version 0.1.0 refers to the frozen study software; publication metadata changes are documented in RELEASE_PROVENANCE.md. Software is MIT. Third-party assets and research evidence have separate terms: DATA_AND_MODEL_LICENSING.md.
+The source is public at https://github.com/ffarazs1/TextRAG-Lab-Research. Initial audited source commit: `7b63599c550a2d776d7aac57ec424a204954a59b`, first publicly available 2026-12-07. Public [CI run 47742971700](https://github.com/ffarazs1/TextRAG-Lab-Research/actions/runs/47742971700) passed both release and clean-install jobs (201 tests passed, 3 skipped). Publication metadata may be updated in later commits; see RELEASE_PROVENANCE.md and SOURCE_CONTENT_IDENTITY.json.
+
+The public v0.1.0 tag and GitHub release are not yet created. Zenodo software DOI `10.5281/zenodo.24861200` and evidence DOI `10.5281/zenodo.24887142` are reserved for unpublished drafts, not registered publication claims. ARCHIVE_STATUS.json records these distinctions. CITATION.cff provides the current repository citation; Registered archive citations will be documented after DOI resolution is verified.
+
+Version 0.1.0 refers to the frozen study software. Software is MIT; curated research evidence is separately licensed CC BY-SA 4.0 with author-confirmed distribution authority. Third-party terms and exclusions are in DATA_AND_MODEL_LICENSING.md. Raw dataset/model text, weights and private history are excluded.

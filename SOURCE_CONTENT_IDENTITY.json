@@ -509,10 +509,15 @@
   },
   "permitted_metadata_changes": [
     "pyproject.toml author email and private URLs removed",
-    "CITATION.cff contact/private URL removed"
+    "CITATION.cff contact/private URL removed",
+    "Citation title and first public source date aligned with repository availability",
+    "Availability, reserved archive identifiers and author-confirmed evidence licence documented"
   ],
-  "public_commit": null,
-  "public_commit_status": "PENDING_AUTHOR_APPROVAL",
+  "public_commit": "7b63599c550a2d776d7aac57ec424a204954a59b",
+  "public_commit_role": "Initial audited public source import; later publication metadata commits may have different Git SHAs.",
+  "public_commit_status": "VERIFIED_ANONYMOUS_PUBLIC_SOURCE",
+  "public_repository": "https://github.com/ffarazs1/TextRAG-Lab-Research",
+  "public_source_verified_date": "2026-12-07",
   "publication_study_implementation": {
     "files": {
       "MANIFEST.in": "4fdc1b0b9597fecd0362b636b2bc49611c7248862b944e5eef3f5592ed5d0759",

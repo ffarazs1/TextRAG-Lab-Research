@@ -2,9 +2,9 @@
 
 | Concern | Evidence | Public status | Remaining limit |
 |---|---|---|---|
-| Public software accessibility | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | NOT STARTED | Public URL/DOI pending author approval |
-| Tagged public release | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | NOT STARTED | Public URL/DOI pending author approval |
-| Permanent DOI | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | NOT STARTED | Public URL/DOI pending author approval |
+| Public software accessibility | Public repository; initial source commit 7b63599c550a2d776d7aac57ec424a204954a59b; CI run 47742971700 | RESOLVED WITH EVIDENCE | Source anonymous access verified; formal tag/release and permanent archives pending |
+| Tagged public release | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | NOT STARTED | Public source is available; tag/release or research-archive publication remains pending separate approval |
+| Permanent DOI | ARCHIVE_STATUS.json | PARTIALLY RESOLVED | Two reserved unpublished draft identifiers; registration/resolution not verified |
 | Reproducibility definition | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | RESOLVED WITH EVIDENCE | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
 | Saved-manifest re-execution | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | PARTIALLY RESOLVED | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
 | Deterministic execution | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | RESOLVED WITH EVIDENCE | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
@@ -16,4 +16,4 @@
 | Durable recovery | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | RESOLVED WITH EVIDENCE | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
 | Exact query pairing | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | RESOLVED WITH EVIDENCE | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
 | Statistical verification | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | RESOLVED WITH EVIDENCE | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
-| Public research artifact access | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | NOT STARTED | Public URL/DOI pending author approval |
+| Public research artifact access | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | NOT STARTED | Public source is available; tag/release or research-archive publication remains pending separate approval |
