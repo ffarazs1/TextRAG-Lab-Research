@@ -1,0 +1,7 @@
+# Model identities supplied in Phase 3; runtime 0.40.16 explicitly approved 2026-12-01.
+# Further changes require explicit author approval.
+ollama_version: '0.40.16'
+ollama_model: llama3.1:8b
+ollama_digest: 46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e
+embedding_revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+reranker_revision: 233902d25c440f23af6f7d6e94d2946bac0bee0a

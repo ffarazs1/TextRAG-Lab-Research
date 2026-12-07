@@ -1,0 +1,32 @@
+{
+  "dataset_id": "tiny_fixture",
+  "active_profile": "demo",
+  "profiles": {
+    "demo": {
+      "mode": "demo",
+      "sample_size": 2,
+      "corpus_rows": 2,
+      "query_rows": 2,
+      "qrels_rows": 2,
+      "corpus_fingerprint": "fixture_corpus",
+      "processed_ready": true,
+      "chunks": {},
+      "bm25": {},
+      "faiss": {},
+      "graph": {},
+      "raptor": {},
+      "federated": {},
+      "dataset_validity": {
+        "evaluation_split": "validation",
+        "corpus_type": "official",
+        "source_dataset": "TextRAG-Lab tiny CI fixture",
+        "source_revision": "local-fixture-v1",
+        "sampling_method": "static_fixture",
+        "random_seed": 20250806,
+        "leakage_status": "checked_no_leakage",
+        "publication_valid": true
+      },
+      "last_prepared_at": "2026-08-06T00:00:00Z"
+    }
+  }
+}

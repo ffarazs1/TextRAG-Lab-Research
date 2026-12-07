@@ -1,0 +1,19 @@
+# Reviewer evidence mapping
+
+| Concern | Evidence | Public status | Remaining limit |
+|---|---|---|---|
+| Public software accessibility | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | NOT STARTED | Public URL/DOI pending author approval |
+| Tagged public release | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | NOT STARTED | Public URL/DOI pending author approval |
+| Permanent DOI | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | NOT STARTED | Public URL/DOI pending author approval |
+| Reproducibility definition | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | RESOLVED WITH EVIDENCE | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
+| Saved-manifest re-execution | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | PARTIALLY RESOLVED | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
+| Deterministic execution | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | RESOLVED WITH EVIDENCE | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
+| Bounded real-model replay | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | PARTIALLY RESOLVED | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
+| Comparison with established tools | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | PARTIALLY RESOLVED | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
+| Automated software validation | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | RESOLVED WITH EVIDENCE | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
+| Implemented versus tested capabilities | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | PARTIALLY RESOLVED | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
+| Ten benchmark conditions | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | RESOLVED WITH EVIDENCE | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
+| Durable recovery | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | RESOLVED WITH EVIDENCE | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
+| Exact query pairing | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | RESOLVED WITH EVIDENCE | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
+| Statistical verification | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | RESOLVED WITH EVIDENCE | Bounded scope; full assets and raw text not redistributed; no stochastic equivalence claim |
+| Public research artifact access | REVIEWER_GUIDE.md; research-evidence/software-validation; controlled-study/validation; manifest-transformations.json | NOT STARTED | Public URL/DOI pending author approval |

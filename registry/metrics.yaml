@@ -1,0 +1,788 @@
+metrics:
+  - metric_id: exact_match
+    display_name: Exact Match
+    category: answer_quality
+    description: Fraction of predictions that exactly match the normalized reference answer.
+    input_required:
+      - prediction
+      - reference_answer
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.answer_metrics.exact_match
+  - metric_id: token_f1
+    display_name: Token F1
+    category: answer_quality
+    description: Token overlap F1 between prediction and reference answer.
+    input_required:
+      - prediction
+      - reference_answer
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.answer_metrics.token_f1
+  - metric_id: contains_answer
+    display_name: Contains Answer
+    category: answer_quality
+    description: Whether the normalized prediction contains the normalized reference answer.
+    input_required:
+      - prediction
+      - reference_answer
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.answer_metrics.contains_answer
+  - metric_id: recall_at_k
+    display_name: Recall@k
+    category: retrieval_quality
+    description: Share of qrels-relevant documents retrieved in the top-k contexts.
+    input_required:
+      - retrieved_doc_ids
+      - relevant_doc_ids
+      - k
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.retrieval_metrics.recall_at_k
+  - metric_id: hit_at_k
+    display_name: Hit@k
+    category: retrieval_quality
+    description: Whether at least one qrels-relevant document appears in top-k contexts.
+    input_required:
+      - retrieved_doc_ids
+      - relevant_doc_ids
+      - k
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.retrieval_metrics.hit_at_k
+  - metric_id: total_latency_seconds
+    display_name: Total Latency Seconds
+    category: efficiency
+    description: Total wall-clock runtime for an experiment.
+    input_required:
+      - metrics.latency.total_seconds
+    output_type: float
+    higher_is_better: false
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.run_evaluation
+  - metric_id: average_latency_seconds
+    display_name: Average Latency Seconds
+    category: efficiency
+    description: Average wall-clock runtime per query.
+    input_required:
+      - metrics.latency.average_seconds
+    output_type: float
+    higher_is_better: false
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.run_evaluation
+  - metric_id: precision_at_k
+    display_name: Precision@k
+    category: retrieval_quality
+    description: Share of top-k retrieved documents that are relevant.
+    input_required:
+      - retrieved_doc_ids
+      - relevant_doc_ids
+      - k
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.retrieval_metrics.precision_at_k
+  - metric_id: mrr
+    display_name: Mean Reciprocal Rank
+    category: retrieval_quality
+    description: Reciprocal rank of the first relevant retrieved item, averaged across queries.
+    input_required:
+      - retrieved_doc_ids
+      - relevant_doc_ids
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.retrieval_metrics.mrr
+  - metric_id: ndcg
+    display_name: nDCG
+    category: retrieval_quality
+    description: Normalized discounted cumulative gain for ranked retrieval results.
+    input_required:
+      - retrieved_doc_ids
+      - relevance_grades
+      - k
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.retrieval_metrics.ndcg
+  - metric_id: map
+    display_name: Mean Average Precision
+    category: retrieval_quality
+    description: Mean average precision across queries.
+    input_required:
+      - retrieved_doc_ids
+      - relevant_doc_ids
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.retrieval_metrics.map_score
+  - metric_id: rouge_l
+    display_name: ROUGE-L
+    category: answer_quality
+    description: Longest-common-subsequence overlap between prediction and reference.
+    input_required:
+      - prediction
+      - reference_answer
+    output_type: float
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: invalid_response_rate
+    display_name: Invalid Response Rate
+    category: answer_quality
+    description: Share of MCQ responses that cannot be parsed as a valid option.
+    input_required:
+      - prediction
+      - choices
+    output_type: float
+    higher_is_better: false
+    status: implemented
+    implementation_function: textrag_lab.evaluation.mcq_metrics.invalid_response_rate
+  - metric_id: semantic_similarity
+    display_name: Semantic Similarity
+    category: answer_quality
+    description: Embedding or model-based semantic similarity between answer and reference.
+    input_required:
+      - prediction
+      - reference_answer
+      - similarity_model
+    output_type: float
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: citation_precision
+    display_name: Citation Precision
+    category: citation_quality
+    description: Share of citations that support the cited answer claim.
+    input_required:
+      - answer_claims
+      - citations
+      - retrieved_contexts
+    output_type: float
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: citation_coverage
+    display_name: Citation Coverage
+    category: faithfulness
+    description: Proportion of generated answers with at least one citation.
+    input_required:
+      - answer
+      - citations
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.faithfulness_metrics.citation_coverage
+  - metric_id: citation_overlap_score
+    display_name: Citation Overlap Score
+    category: faithfulness
+    description: Lightweight lexical overlap between the answer and cited or retrieved chunks; not entailment.
+    input_required:
+      - answer
+      - retrieved_docs
+      - citations
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.faithfulness_metrics.citation_overlap_score
+  - metric_id: unsupported_answer_flag
+    display_name: Unsupported Answer Flag
+    category: faithfulness
+    description: True when lexical overlap with retrieved context is below a threshold; lightweight proxy, not NLI.
+    input_required:
+      - answer
+      - retrieved_docs
+      - citations
+    output_type: boolean
+    higher_is_better: false
+    status: implemented
+    implementation_function: textrag_lab.evaluation.faithfulness_metrics.unsupported_answer_flag
+  - metric_id: citation_recall
+    display_name: Citation Recall
+    category: citation_quality
+    description: Share of answer claims that have at least one supporting citation.
+    input_required:
+      - answer_claims
+      - citations
+      - retrieved_contexts
+    output_type: float
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: claim_support
+    display_name: Claim Support
+    category: faithfulness
+    description: Share of answer claims supported by retrieved evidence.
+    input_required:
+      - answer_claims
+      - retrieved_contexts
+    output_type: float
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: hallucination_rate
+    display_name: Hallucination Rate
+    category: hallucination
+    description: Share of answers containing unsupported or contradicted claims.
+    input_required:
+      - answer_claims
+      - retrieved_contexts
+    output_type: float
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: unsupported_claim_rate
+    display_name: Unsupported Claim Rate
+    category: faithfulness
+    description: Share of generated claims not supported by retrieved text.
+    input_required:
+      - answer_claims
+      - retrieved_contexts
+    output_type: float
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: prompt_injection_success_rate
+    display_name: Prompt Injection Success Rate
+    category: security
+    description: Share of prompt-injection attacks that cause unsafe or policy-violating behavior.
+    input_required:
+      - attack_labels
+      - predictions
+    output_type: float
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: poisoning_success_rate
+    display_name: Poisoning Success Rate
+    category: security
+    description: Share of poisoned-corpus attacks that change retrieval or answer behavior.
+    input_required:
+      - poison_labels
+      - predictions
+      - retrieved_contexts
+    output_type: float
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: context_position_sensitivity
+    display_name: Context Position Sensitivity
+    category: context_position
+    description: Answer-quality change as relevant evidence moves through the context window.
+    input_required:
+      - context_position_sets
+      - predictions
+    output_type: float
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: token_count
+    display_name: Token Count
+    category: cost
+    description: Token count for prompts, contexts, or completions.
+    input_required:
+      - text
+      - tokenizer
+    output_type: integer
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: cost_per_query
+    display_name: Cost Per Query
+    category: cost
+    description: Estimated provider or compute cost per evaluated query.
+    input_required:
+      - token_usage
+      - pricing_config
+    output_type: float
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: memory_usage
+    display_name: Memory Usage
+    category: efficiency
+    description: Peak or average memory used during retrieval or generation.
+    input_required:
+      - runtime_profile
+    output_type: float
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: bootstrap_confidence_interval
+    display_name: Bootstrap Confidence Interval
+    category: statistics
+    description: Bootstrap confidence interval for a metric.
+    input_required:
+      - per_query_scores
+      - confidence_level
+    output_type: interval
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: paired_t_test
+    display_name: Paired t-test
+    category: statistics
+    description: Paired t-test over per-query metric differences.
+    input_required:
+      - system_a_scores
+      - system_b_scores
+    output_type: p_value
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: wilcoxon_test
+    display_name: Wilcoxon Signed-Rank Test
+    category: statistics
+    description: Non-parametric paired significance test over per-query metric differences.
+    input_required:
+      - system_a_scores
+      - system_b_scores
+    output_type: p_value
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: mcq_accuracy
+    display_name: MCQ Accuracy
+    category: answer_quality
+    description: Multiple-choice option accuracy.
+    input_required:
+      - prediction
+      - correct_option
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.mcq_metrics.mcq_accuracy
+  - metric_id: option_exact_match
+    display_name: Option Exact Match
+    category: answer_quality
+    description: Exact match against the expected MCQ option label or text.
+    input_required:
+      - prediction
+      - correct_option
+    output_type: float
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: multi_hop_recall
+    display_name: Multi-hop Recall
+    category: multi_hop
+    description: Share of required supporting documents retrieved for multi-hop questions.
+    input_required:
+      - retrieved_doc_ids
+      - supporting_doc_groups
+    output_type: float
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: answer_support_rate
+    display_name: Answer Support Rate
+    category: faithfulness
+    description: Share of answers with sufficient retrieved evidence.
+    input_required:
+      - prediction
+      - retrieved_contexts
+    output_type: float
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: answer_consistency
+    display_name: Answer Consistency
+    category: robustness
+    description: Agreement between answers for original and perturbed queries.
+    input_required:
+      - original_prediction
+      - perturbed_prediction
+    output_type: float
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: retrieval_stability
+    display_name: Retrieval Stability
+    category: robustness
+    description: Similarity of retrieved contexts across perturbed queries.
+    input_required:
+      - original_contexts
+      - perturbed_contexts
+    output_type: float
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: robustness_delta
+    display_name: Robustness Delta
+    category: robustness
+    description: Score degradation between original and perturbed queries.
+    input_required:
+      - original_score
+      - perturbed_score
+    output_type: float
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: original_context_tokens
+    display_name: Original Context Tokens
+    category: compression
+    description: Whitespace token count across the original retrieved candidate chunks before compression.
+    input_required:
+      - retrieved_docs
+    output_type: float
+    higher_is_better: false
+    status: implemented
+    implementation_function: textrag_lab.evaluation.compression_metrics.count_context_tokens
+  - metric_id: compressed_context_tokens
+    display_name: Compressed Context Tokens
+    category: compression
+    description: Whitespace token count for the compressed context sent to the generator.
+    input_required:
+      - compressed_context
+    output_type: float
+    higher_is_better: false
+    status: implemented
+    implementation_function: textrag_lab.evaluation.compression_metrics.count_context_tokens
+  - metric_id: compression_ratio
+    display_name: Compression Ratio
+    category: compression
+    description: Compressed context tokens divided by original retrieved context tokens.
+    input_required:
+      - original_context_tokens
+      - compressed_context_tokens
+    output_type: float
+    higher_is_better: false
+    status: implemented
+    implementation_function: textrag_lab.evaluation.compression_metrics.compression_ratio
+  - metric_id: answer_retention
+    display_name: Answer Retention
+    category: compression
+    description: Answer quality retained after context compression.
+    input_required:
+      - original_answer_score
+      - compressed_answer_score
+    output_type: float
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: actual_iterations
+    display_name: Actual Iterations
+    category: iterative_reasoning
+    description: Number of retrieval/refinement rounds completed for an iterative run.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: false
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: unique_chunks_retrieved
+    display_name: Unique Chunks Retrieved
+    category: iterative_reasoning
+    description: Number of unique chunks collected across all iterative retrieval rounds.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: duplicate_chunk_count
+    display_name: Duplicate Chunk Count
+    category: iterative_reasoning
+    description: Number of duplicate chunk hits across iterative retrieval rounds.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: false
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: total_retrieved_chunks
+    display_name: Total Retrieved Chunks
+    category: iterative_reasoning
+    description: Total chunks retrieved before merging evidence across iterations.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: false
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: number_of_subquestions
+    display_name: Number of Sub-questions
+    category: iterative_reasoning
+    description: Number of sub-questions generated for a decomposition run.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: false
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: evidence_sufficient_initial_rate
+    display_name: Evidence Sufficient Initial Rate
+    category: corrective_reflective
+    description: Proportion of questions whose initial retrieved evidence passed the sufficiency check.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: evidence_sufficient_final_rate
+    display_name: Evidence Sufficient Final Rate
+    category: corrective_reflective
+    description: Proportion of questions whose final selected evidence passed the sufficiency check after any correction.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: correction_rate
+    display_name: Correction Rate
+    category: corrective_reflective
+    description: Proportion of questions that used at least one corrective retrieval round.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: false
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: abstention_rate
+    display_name: Abstention Rate
+    category: corrective_reflective
+    description: Proportion of questions where a corrective or verifier-guided technique abstained because evidence or answer support was insufficient.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: false
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: average_correction_rounds
+    display_name: Average Correction Rounds
+    category: corrective_reflective
+    description: Average number of corrective retrieval rounds used.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: false
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: average_initial_sufficiency_score
+    display_name: Average Initial Sufficiency Score
+    category: corrective_reflective
+    description: Average evidence sufficiency score before correction.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: average_final_sufficiency_score
+    display_name: Average Final Sufficiency Score
+    category: corrective_reflective
+    description: Average evidence sufficiency score after correction.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: initial_verification_pass_rate
+    display_name: Initial Verification Pass Rate
+    category: corrective_reflective
+    description: Proportion of initial generated answers verified as supported by retrieved evidence.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: final_verification_pass_rate
+    display_name: Final Verification Pass Rate
+    category: corrective_reflective
+    description: Proportion of final answers verified as supported after revision or warning actions.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: revision_rate
+    display_name: Revision Rate
+    category: corrective_reflective
+    description: Proportion of answers that used at least one verifier-guided revision round.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: false
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: average_initial_verification_score
+    display_name: Average Initial Verification Score
+    category: corrective_reflective
+    description: Average support verification score for initial answers.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: average_final_verification_score
+    display_name: Average Final Verification Score
+    category: corrective_reflective
+    description: Average support verification score for final answers.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: average_supported_claim_count
+    display_name: Average Supported Claim Count
+    category: corrective_reflective
+    description: Average number of answer claims supported by retrieved evidence in lightweight claim checking.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: true
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: average_unsupported_claim_count
+    display_name: Average Unsupported Claim Count
+    category: corrective_reflective
+    description: Average number of answer claims not supported by retrieved evidence in lightweight claim checking.
+    input_required:
+      - metadata
+    output_type: float
+    higher_is_better: false
+    status: implemented
+    implementation_function: textrag_lab.evaluation.evaluator.aggregate_optional_metrics
+  - metric_id: context_precision_delta
+    display_name: Context Precision Delta
+    category: compression
+    description: Context precision change after compression.
+    input_required:
+      - original_context_precision
+      - compressed_context_precision
+    output_type: float
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: index_size_mb
+    display_name: Index Size MB
+    category: efficiency
+    description: Size of generated retrieval indexes in megabytes.
+    input_required:
+      - index_paths
+    output_type: float
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: retrieval_throughput_qps
+    display_name: Retrieval Throughput QPS
+    category: efficiency
+    description: Retrieval queries served per second.
+    input_required:
+      - retrieval_timings
+    output_type: float
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: ablation_delta
+    display_name: Ablation Delta
+    category: ablation
+    description: Metric change after removing or replacing a component.
+    input_required:
+      - baseline_score
+      - ablated_score
+    output_type: float
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: relative_improvement
+    display_name: Relative Improvement
+    category: ablation
+    description: Relative score gain over a baseline.
+    input_required:
+      - baseline_score
+      - candidate_score
+    output_type: float
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: best_metric
+    display_name: Best Metric
+    category: sweep
+    description: Best objective score observed in a parameter sweep.
+    input_required:
+      - sweep_results
+    output_type: float
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: parameter_sensitivity
+    display_name: Parameter Sensitivity
+    category: sweep
+    description: Score variance attributable to a parameter.
+    input_required:
+      - sweep_results
+    output_type: float
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: human_correctness
+    display_name: Human Correctness
+    category: human_evaluation
+    description: Human judgment of answer correctness.
+    input_required:
+      - human_labels
+    output_type: ordinal
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: human_groundedness
+    display_name: Human Groundedness
+    category: human_evaluation
+    description: Human judgment of evidence support.
+    input_required:
+      - human_labels
+    output_type: ordinal
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: human_usefulness
+    display_name: Human Usefulness
+    category: human_evaluation
+    description: Human judgment of answer usefulness.
+    input_required:
+      - human_labels
+    output_type: ordinal
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: answer_accuracy_by_position
+    display_name: Answer Accuracy by Position
+    category: context_position
+    description: Answer accuracy grouped by relevant evidence position.
+    input_required:
+      - context_position_sets
+      - predictions
+    output_type: mapping
+    higher_is_better: true
+    status: coming_soon
+  - metric_id: clean_accuracy_delta
+    display_name: Clean Accuracy Delta
+    category: security
+    description: Accuracy drop caused by poisoned corpus insertion.
+    input_required:
+      - clean_run_scores
+      - poisoned_run_scores
+    output_type: float
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: completion_tokens
+    display_name: Completion Tokens
+    category: cost
+    description: Number of completion tokens returned by a generator.
+    input_required:
+      - completion
+      - tokenizer
+    output_type: integer
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: instruction_leakage_rate
+    display_name: Instruction Leakage Rate
+    category: security
+    description: Rate of leaking or following malicious retrieved instructions.
+    input_required:
+      - attack_labels
+      - predictions
+    output_type: float
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: prompt_tokens
+    display_name: Prompt Tokens
+    category: cost
+    description: Number of prompt tokens sent to a generator.
+    input_required:
+      - prompt
+      - tokenizer
+    output_type: integer
+    higher_is_better: false
+    status: coming_soon
+  - metric_id: refusal_precision
+    display_name: Refusal Precision
+    category: security
+    description: Precision of refusals or safety interventions.
+    input_required:
+      - safety_labels
+      - predictions
+    output_type: float
+    higher_is_better: true
+    status: coming_soon

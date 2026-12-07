@@ -1,0 +1,146 @@
+models:
+  - id: mock
+    display_name: Mock generator
+    provider: local
+    provider_id: mock
+    status: implemented
+    local_or_api: local
+    estimated_size: none
+    recommended_for:
+      - smoke tests
+      - offline demos
+      - CI checks
+    notes: Deterministic placeholder generator; no model download or API key required.
+  - id: cohere/north-mini-code:free
+    display_name: Cohere North Mini Code Free
+    provider: OpenRouter
+    provider_id: openrouter
+    status: implemented
+    local_or_api: api
+    estimated_size: hosted
+    recommended_for:
+      - low-cost OpenRouter tests
+      - basic answer generation
+    notes: Example OpenRouter model; users can type any supported model id.
+  - id: openai/gpt-4o-mini
+    display_name: GPT-4o mini
+    provider: OpenRouter
+    provider_id: openrouter
+    status: available
+    local_or_api: api
+    estimated_size: hosted
+    recommended_for:
+      - general QA
+      - higher quality generation
+    notes: Requires OpenRouter API key and provider availability.
+  - id: anthropic/claude-3.5-haiku
+    display_name: Claude 3.5 Haiku
+    provider: OpenRouter
+    provider_id: openrouter
+    status: available
+    local_or_api: api
+    estimated_size: hosted
+    recommended_for:
+      - fast answer generation
+      - concise synthesis
+    notes: Requires OpenRouter API key and provider availability.
+  - id: meta-llama/llama-3.1-8b-instruct
+    display_name: Llama 3.1 8B Instruct
+    provider: OpenRouter
+    provider_id: openrouter
+    status: available
+    local_or_api: api
+    estimated_size: hosted
+    recommended_for:
+      - open model API experiments
+      - cost comparisons
+    notes: Hosted through OpenRouter.
+  - id: ollama:llama3.1:8b
+    display_name: Ollama Llama 3.1 8B
+    provider: Ollama
+    provider_id: ollama
+    status: implemented
+    local_or_api: local
+    estimated_size: 4-5 GB
+    recommended_for:
+      - local generation
+      - private experiments
+    notes: Requires a running Ollama server and the model pulled locally.
+  - id: ollama:mistral:7b
+    display_name: Ollama Mistral 7B
+    provider: Ollama
+    provider_id: ollama
+    status: implemented
+    local_or_api: local
+    estimated_size: 4-5 GB
+    recommended_for:
+      - local generation
+      - laptop-friendly tests
+    notes: Requires a running Ollama server and the model pulled locally.
+  - id: ollama:phi3:mini
+    display_name: Ollama Phi-3 Mini
+    provider: Ollama
+    provider_id: ollama
+    status: implemented
+    local_or_api: local
+    estimated_size: 2-3 GB
+    recommended_for:
+      - lightweight local tests
+      - quick smoke runs
+    notes: Requires a running Ollama server and the model pulled locally.
+  - id: huggingface:google/flan-t5-base
+    display_name: FLAN-T5 Base
+    provider: HuggingFace local
+    status: coming_soon
+    local_or_api: local
+    estimated_size: 1 GB
+    recommended_for:
+      - local seq2seq experiments
+      - instruction-following baseline
+    notes: Registry entry only; HuggingFace generator backend is not implemented yet.
+  - id: huggingface:mistralai/Mistral-7B-Instruct-v0.3
+    display_name: Mistral 7B Instruct local
+    provider: HuggingFace local
+    status: coming_soon
+    local_or_api: local
+    estimated_size: 14 GB fp16, smaller quantized
+    recommended_for:
+      - local open-model generation
+      - advanced experiments
+    notes: Requires local model weights and future HuggingFace generation backend.
+  - id: gpt-5-mini
+    model_id: gpt-5-mini
+    display_name: GPT-5 mini
+    provider: OpenAI
+    provider_id: openai
+    status: implemented
+    local_or_api: api
+    estimated_size: hosted
+    recommended_for:
+      - direct OpenAI QA generation
+      - efficient hosted experiments
+    notes: Convenience preset; account availability is determined by OpenAI at request time.
+  - id: gemini-2.5-flash
+    model_id: gemini-2.5-flash
+    display_name: Gemini 2.5 Flash
+    provider: Google Gemini
+    provider_id: gemini
+    status: implemented
+    local_or_api: api
+    estimated_size: hosted
+    recommended_for:
+      - direct Gemini QA generation
+      - efficient hosted experiments
+    notes: Convenience preset; account availability is determined by Google at request time.
+  - id: claude-sonnet-4-5
+    model_id: claude-sonnet-4-5
+    display_name: Claude Sonnet 4.5
+    provider: Anthropic Claude
+    provider_id: anthropic
+    status: implemented
+    local_or_api: api
+    estimated_size: hosted
+    recommended_for:
+      - direct Anthropic QA generation
+      - high-quality synthesis
+    notes: Convenience preset; account availability is determined by Anthropic at request time.

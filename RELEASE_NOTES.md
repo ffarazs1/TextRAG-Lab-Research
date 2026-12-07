@@ -1,0 +1,3 @@
+# Proposed public v0.1.0 release notes — UNPUBLISHED
+
+Frozen research software for controlled RAG evaluation, manifest replay, durable checkpoints and saved-record statistical verification. Python 3.12. Completed supplementary study: 30,000 evaluations, ten conditions; 720,000 metric checks with zero mismatches. The public Git commit will differ from the private execution commit; Python-file content equivalence is independently mapped. This is not a new software feature release. See licensing, limitations and reviewer guide. Attach source ZIP, wheel, sdist, evidence ZIP, provenance and SHA256SUMS only after approval and final audit.

@@ -1,0 +1,2 @@
+{"id": "q1", "query_id": "q1", "question": "Which process helps plants make food?", "reference_answer": "plant nutrition", "metadata": {"source_split": "validation"}}
+{"id": "q2", "query_id": "q2", "question": "What natural satellite orbits Earth?", "reference_answer": "lunar body", "metadata": {"source_split": "validation"}}

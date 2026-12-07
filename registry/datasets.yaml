@@ -1,0 +1,665 @@
+datasets:
+  - dataset_id: toyrag_demo
+    id: toyrag_demo
+    name: ToyRAG-Demo
+    display_name: ToyRAG-Demo
+    domain: demo
+    task_type: question_answering
+    status: implemented
+    default_mode: demo
+    modes: [demo]
+    default_sample_size: 6
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: false
+    has_citations: false
+    recommended_techniques: [No-RAG, BM25-RAG, Dense-RAG, Hybrid-RAG, Rerank-RAG, Multi-query RAG, HyDE-RAG, RAPTOR-style Hierarchical RAG, Agentic Text-only RAG]
+    recommended_benchmarks: [QA Benchmark, Answer accuracy, Context precision, Latency]
+    download_backend: built_in
+    notes: Local built-in demo generated from code; no external dataset download required.
+
+  - dataset_id: squad
+    id: squad
+    name: SQuAD
+    display_name: SQuAD
+    domain: general_qa
+    task_type: extractive_qa
+    status: implemented
+    default_mode: mini
+    modes: [mini, small, full]
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: false
+    has_citations: false
+    recommended_techniques: [BM25-RAG, Dense-RAG, Hybrid-RAG, Rerank-RAG, Multi-query RAG]
+    recommended_benchmarks: [QA Benchmark, Answer accuracy, Context precision, Latency]
+    download_backend: huggingface
+    notes: Working adapter based on the SQuAD extractive QA dataset.
+  - dataset_id: nq_open
+    id: nq_open
+    name: NQ-Open
+    display_name: NQ-Open
+    domain: general_qa
+    task_type: open_domain_qa
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: false
+    has_citations: false
+    recommended_techniques: [No-RAG, BM25-RAG, Dense-RAG, Hybrid-RAG, Rerank-RAG, Multi-query RAG, HyDE-RAG]
+    recommended_benchmarks: [QA Benchmark, Retrieval Benchmark, Efficiency Benchmark]
+    download_backend: huggingface
+    notes: Implemented via nq_open with a lightweight local answer context corpus.
+  - dataset_id: triviaqa
+    id: triviaqa
+    name: TriviaQA
+    display_name: TriviaQA
+    domain: general_qa
+    task_type: open_domain_qa
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: false
+    has_citations: false
+    recommended_techniques: [BM25-RAG, Dense-RAG, Hybrid-RAG, Rerank-RAG]
+    recommended_benchmarks: [QA Benchmark, Answer accuracy, Retrieval Recall, Latency]
+    download_backend: huggingface
+    notes: Implemented via TriviaQA with a lightweight local QA context corpus.
+  - dataset_id: kilt
+    id: kilt
+    name: KILT
+    display_name: KILT
+    domain: general_qa
+    task_type: knowledge_intensive_qa
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: false
+    has_citations: true
+    recommended_techniques: [Dense-RAG, Hybrid-RAG, Rerank-RAG, Citation-Grounded RAG]
+    recommended_benchmarks: [QA Benchmark, Citation Benchmark, Faithfulness, Latency]
+    download_backend: huggingface
+    notes: Implemented via KILT task data with a lightweight local evidence/context corpus.
+
+  - dataset_id: hotpotqa
+    id: hotpotqa
+    name: HotpotQA
+    display_name: HotpotQA
+    domain: multi_hop
+    task_type: multi_hop_qa
+    status: implemented
+    default_mode: mini
+    modes: [mini, small, full]
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: true
+    has_citations: false
+    recommended_techniques: [Hybrid-RAG, Multi-query RAG, HyDE-RAG, Rerank-RAG]
+    recommended_benchmarks: [QA Benchmark, Answer accuracy, Context precision, Faithfulness, Latency]
+    download_backend: huggingface
+    notes: Working adapter for multi-hop QA experiments.
+  - dataset_id: twowiki
+    id: twowiki
+    name: 2WikiMultiHopQA
+    display_name: 2WikiMultiHopQA
+    domain: multi_hop
+    task_type: multi_hop_qa
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: true
+    has_citations: false
+    recommended_techniques: [Hybrid-RAG, Multi-query RAG, Rerank-RAG, Iterative Retrieval RAG, Text GraphRAG, RAPTOR-style Hierarchical RAG, Agentic Text-only RAG]
+    recommended_benchmarks: [Multi-hop QA, QA Benchmark, Faithfulness, Latency]
+    download_backend: huggingface
+    notes: Implemented via 2WikiMultiHopQA-compatible HuggingFace sources with a lightweight local context corpus.
+  - dataset_id: musique
+    id: musique
+    name: MuSiQue
+    display_name: MuSiQue
+    domain: multi_hop
+    task_type: multi_hop_qa
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: true
+    has_citations: false
+    recommended_techniques: [Hybrid-RAG, Multi-query RAG, Rerank-RAG, Iterative Retrieval RAG, Text GraphRAG]
+    recommended_benchmarks: [Multi-hop QA, QA Benchmark, Faithfulness, Latency]
+    download_backend: huggingface
+    notes: Implemented via MuSiQue-compatible HuggingFace sources with a lightweight local context corpus.
+
+  - dataset_id: openbookqa
+    id: openbookqa
+    name: OpenBookQA
+    display_name: OpenBookQA
+    domain: science_education
+    task_type: open_book_qa
+    status: implemented
+    default_mode: mini
+    modes: [mini, small, full]
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: true
+    has_supporting_facts: false
+    has_citations: false
+    recommended_techniques: [No-RAG, BM25-RAG, Dense-RAG, Hybrid-RAG, HyDE-RAG, RAPTOR-style Hierarchical RAG, Agentic Text-only RAG]
+    recommended_benchmarks: [MCQ Benchmark, QA Benchmark, Answer accuracy, Faithfulness, Latency]
+    download_backend: huggingface
+    notes: Working adapter for science multiple-choice/open-book QA.
+  - dataset_id: arc_easy
+    id: arc_easy
+    name: ARC-Easy
+    display_name: ARC-Easy
+    domain: science_education
+    task_type: multiple_choice_qa
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: true
+    has_supporting_facts: false
+    has_citations: false
+    recommended_techniques: [No-RAG, BM25-RAG, Dense-RAG, Hybrid-RAG, Rerank-RAG, HyDE-RAG, Multi-query RAG]
+    recommended_benchmarks: [MCQ Benchmark, QA Benchmark, Retrieval Benchmark, Efficiency Benchmark]
+    download_backend: huggingface
+    notes: Working AI2 ARC-Easy converter with a lightweight per-question science corpus.
+  - dataset_id: arc_challenge
+    id: arc_challenge
+    name: ARC-Challenge
+    display_name: ARC-Challenge
+    domain: science_education
+    task_type: multiple_choice_qa
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: true
+    has_supporting_facts: false
+    has_citations: false
+    recommended_techniques: [No-RAG, BM25-RAG, Dense-RAG, Hybrid-RAG, Rerank-RAG, HyDE-RAG, Multi-query RAG]
+    recommended_benchmarks: [MCQ Benchmark, QA Benchmark, Retrieval Benchmark, Efficiency Benchmark]
+    download_backend: huggingface
+    notes: Working AI2 ARC-Challenge converter with a lightweight per-question science corpus.
+  - dataset_id: sciq
+    id: sciq
+    name: SciQ
+    display_name: SciQ
+    domain: science_education
+    task_type: multiple_choice_qa
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: true
+    has_supporting_facts: true
+    has_citations: false
+    recommended_techniques: [BM25-RAG, Dense-RAG, Hybrid-RAG]
+    recommended_benchmarks: [MCQ Benchmark, QA Benchmark, Faithfulness, Latency]
+    download_backend: huggingface
+    notes: Implemented via SciQ with support snippets and local science MCQ context.
+
+  - dataset_id: pubmedqa
+    id: pubmedqa
+    name: PubMedQA
+    display_name: PubMedQA
+    domain: biomedical
+    task_type: biomedical_qa
+    status: implemented
+    default_mode: mini
+    modes: [mini, small, full]
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: true
+    has_supporting_facts: true
+    has_citations: true
+    recommended_techniques: [Dense-RAG, Hybrid-RAG, Rerank-RAG, HyDE-RAG]
+    recommended_benchmarks: [QA Benchmark, Answer accuracy, Context precision, Faithfulness, Latency]
+    download_backend: huggingface
+    notes: Working adapter for biomedical QA.
+  - dataset_id: bioasq
+    id: bioasq
+    name: BioASQ
+    display_name: BioASQ
+    domain: biomedical
+    task_type: biomedical_qa
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: true
+    has_citations: true
+    recommended_techniques: [Dense-RAG, Hybrid-RAG, Rerank-RAG, Citation-Grounded RAG]
+    recommended_benchmarks: [QA Benchmark, Citation Benchmark, Faithfulness, Latency]
+    download_backend: huggingface
+    notes: Implemented via BioASQ-compatible HuggingFace sources with a lightweight local biomedical context corpus.
+  - dataset_id: medmcqa
+    id: medmcqa
+    name: MedMCQA
+    display_name: MedMCQA
+    domain: biomedical
+    task_type: medical_multiple_choice_qa
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: true
+    has_supporting_facts: false
+    has_citations: false
+    recommended_techniques: [No-RAG, BM25-RAG, Dense-RAG, Hybrid-RAG, Rerank-RAG, HyDE-RAG, Multi-query RAG]
+    recommended_benchmarks: [MCQ Benchmark, QA Benchmark, Retrieval Benchmark, Efficiency Benchmark]
+    download_backend: huggingface
+    notes: Implemented via openlifescienceai/medmcqa with a lightweight local medical MCQ corpus.
+  - dataset_id: medqa
+    id: medqa
+    name: MedQA
+    display_name: MedQA
+    domain: biomedical
+    task_type: medical_multiple_choice_qa
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: true
+    has_supporting_facts: false
+    has_citations: false
+    recommended_techniques: [Dense-RAG, Hybrid-RAG, Rerank-RAG]
+    recommended_benchmarks: [MCQ Benchmark, QA Benchmark, Latency]
+    download_backend: huggingface
+    notes: Implemented via MedQA-compatible HuggingFace sources with a lightweight local medical QA corpus.
+
+  - dataset_id: scifact
+    id: scifact
+    name: SciFact
+    display_name: SciFact
+    domain: fact_verification
+    task_type: fact_verification
+    status: implemented
+    default_mode: mini
+    modes: [mini, small, full]
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: true
+    has_citations: true
+    recommended_techniques: [Rerank-RAG, Dense-RAG, Hybrid-RAG, HyDE-RAG]
+    recommended_benchmarks: [QA Benchmark, Answer accuracy, Context precision, Faithfulness, Latency]
+    download_backend: huggingface
+    notes: Working adapter based on BEIR SciFact.
+  - dataset_id: fever
+    id: fever
+    name: FEVER
+    display_name: FEVER
+    domain: fact_verification
+    task_type: fact_verification
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: true
+    has_citations: true
+    recommended_techniques: [BM25-RAG, Dense-RAG, Hybrid-RAG, Rerank-RAG]
+    recommended_benchmarks: [Fact Verification, Faithfulness, Citation Benchmark, Latency]
+    download_backend: huggingface
+    notes: Implemented via FEVER-compatible HuggingFace sources with a lightweight local fact-verification corpus.
+  - dataset_id: ragtruth
+    id: ragtruth
+    name: RAGTruth
+    display_name: RAGTruth
+    domain: fact_verification
+    task_type: hallucination_detection
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: true
+    has_citations: true
+    recommended_techniques: [Corrective RAG, Self-RAG Style, Confidence-aware RAG, Citation-Grounded RAG]
+    recommended_benchmarks: [Hallucination Detection, Faithfulness, Citation Benchmark]
+    download_backend: huggingface
+    notes: Implemented via RAGTruth-compatible HuggingFace sources with lightweight local evidence/context rows.
+
+  - dataset_id: legalbench_rag
+    id: legalbench_rag
+    name: LegalBench-RAG
+    display_name: LegalBench-RAG
+    domain: legal
+    task_type: legal_qa
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: true
+    has_citations: true
+    recommended_techniques: [Dense-RAG, Hybrid-RAG, Rerank-RAG, Citation-Grounded RAG]
+    recommended_benchmarks: [QA Benchmark, Citation Benchmark, Faithfulness, Latency]
+    download_backend: huggingface
+    notes: Implemented via LegalBench-RAG-compatible HuggingFace sources with a lightweight local legal context corpus.
+  - dataset_id: cuad
+    id: cuad
+    name: CUAD
+    display_name: CUAD
+    domain: legal
+    task_type: legal_contract_qa
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: true
+    has_citations: true
+    recommended_techniques: [BM25-RAG, Dense-RAG, Hybrid-RAG, Rerank-RAG]
+    recommended_benchmarks: [QA Benchmark, Citation Benchmark, Faithfulness, Latency]
+    download_backend: huggingface
+    notes: Implemented via CUAD-compatible HuggingFace sources with a lightweight local legal contract QA corpus.
+  - dataset_id: contractnli
+    id: contractnli
+    name: ContractNLI
+    display_name: ContractNLI
+    domain: legal
+    task_type: natural_language_inference
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: true
+    has_supporting_facts: true
+    has_citations: true
+    recommended_techniques: [Dense-RAG, Hybrid-RAG, Rerank-RAG]
+    recommended_benchmarks: [Fact Verification, Faithfulness, Citation Benchmark, Latency]
+    download_backend: huggingface
+    notes: Implemented via ContractNLI-compatible HuggingFace sources with a lightweight local legal NLI corpus.
+
+  - dataset_id: qasper
+    id: qasper
+    name: QASPER
+    display_name: QASPER
+    domain: long_document
+    task_type: long_document_qa
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: true
+    has_citations: true
+    recommended_techniques: [Compression RAG, Hybrid-RAG, Rerank-RAG, Citation-Grounded RAG]
+    recommended_benchmarks: [Lost-in-the-middle, Compression, QA Benchmark, Citation Benchmark]
+    download_backend: huggingface
+    notes: Implemented via QASPER-compatible HuggingFace sources with a lightweight local long-document QA corpus.
+  - dataset_id: narrativeqa
+    id: narrativeqa
+    name: NarrativeQA
+    display_name: NarrativeQA
+    domain: long_document
+    task_type: long_document_qa
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: false
+    has_citations: false
+    recommended_techniques: [Compression RAG, Hybrid-RAG, Rerank-RAG]
+    recommended_benchmarks: [Lost-in-the-middle, Compression, QA Benchmark, Latency]
+    download_backend: huggingface
+    notes: Implemented via NarrativeQA-compatible HuggingFace sources with a lightweight local long-document QA corpus.
+  - dataset_id: govreport
+    id: govreport
+    name: GovReport
+    display_name: GovReport
+    domain: long_document
+    task_type: long_document_summarization
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: true
+    has_options: false
+    has_supporting_facts: false
+    has_citations: false
+    recommended_techniques: [Compression RAG, Hybrid-RAG, Rerank-RAG]
+    recommended_benchmarks: [Compression, Faithfulness, Cost, Latency]
+    download_backend: huggingface
+    notes: Implemented via GovReport-compatible summarization sources with local document-summary qrels.
+
+  - dataset_id: beir_scifact
+    id: beir_scifact
+    name: BEIR-SciFact
+    display_name: BEIR-SciFact
+    domain: scientific_fact_verification
+    task_type: retrieval_fact_verification
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    default_sample_size: 100
+    mode_sample_sizes:
+      demo: 20
+      mini: 100
+      small: 500
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: false
+    has_options: false
+    has_supporting_facts: false
+    has_citations: true
+    recommended_techniques: [BM25-RAG, Dense-RAG, Hybrid-RAG, Rerank-RAG, HyDE-RAG, Compression RAG, Text GraphRAG, RAPTOR-style Hierarchical RAG, Agentic Text-only RAG]
+    recommended_benchmarks: [Retrieval Benchmark, Faithfulness Benchmark, Efficiency Benchmark]
+    download_backend: huggingface
+    notes: Working BEIR SciFact retrieval/fact-verification converter. Reference answers are not provided by the BEIR retrieval release, so QA Benchmark is not recommended by default.
+  - dataset_id: beir_nfcorpus
+    id: beir_nfcorpus
+    name: BEIR-NFCorpus
+    display_name: BEIR-NFCorpus
+    domain: retrieval_only
+    task_type: retrieval
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: false
+    has_options: false
+    has_supporting_facts: false
+    has_citations: false
+    recommended_techniques: [BM25-RAG, Dense-RAG, Hybrid-RAG, Rerank-RAG]
+    recommended_benchmarks: [Retrieval Recall, Context precision, Latency]
+    download_backend: huggingface
+    notes: Implemented via BEIR NFCorpus corpus, queries, and qrels.
+  - dataset_id: beir_fiqa
+    id: beir_fiqa
+    name: BEIR-FiQA
+    display_name: BEIR-FiQA
+    domain: retrieval_only
+    task_type: retrieval
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: false
+    has_options: false
+    has_supporting_facts: false
+    has_citations: false
+    recommended_techniques: [BM25-RAG, Dense-RAG, Hybrid-RAG, Rerank-RAG]
+    recommended_benchmarks: [Retrieval Recall, Context precision, Latency]
+    download_backend: huggingface
+    notes: Implemented via BEIR FiQA corpus, queries, and qrels.
+  - dataset_id: beir_arguana
+    id: beir_arguana
+    name: BEIR-ArguAna
+    display_name: BEIR-ArguAna
+    domain: retrieval_only
+    task_type: retrieval
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: false
+    has_options: false
+    has_supporting_facts: false
+    has_citations: false
+    recommended_techniques: [BM25-RAG, Dense-RAG, Hybrid-RAG, Rerank-RAG]
+    recommended_benchmarks: [Retrieval Recall, Context precision, Latency]
+    download_backend: huggingface
+    notes: Implemented via BEIR ArguAna corpus, queries, and qrels.
+  - dataset_id: beir_trec_covid
+    id: beir_trec_covid
+    name: BEIR-TREC-COVID
+    display_name: BEIR-TREC-COVID
+    domain: retrieval_only
+    task_type: retrieval
+    status: implemented
+    default_mode: mini
+    modes: [demo, mini, small, full]
+    mode_sample_sizes: {demo: 20, mini: 100, small: 500}
+    default_sample_size: 100
+    has_corpus: true
+    has_queries: true
+    has_qrels: true
+    has_reference_answers: false
+    has_options: false
+    has_supporting_facts: false
+    has_citations: false
+    recommended_techniques: [BM25-RAG, Dense-RAG, Hybrid-RAG, Rerank-RAG]
+    recommended_benchmarks: [Retrieval Recall, Context precision, Latency]
+    download_backend: huggingface
+    notes: Implemented via BEIR TREC-COVID corpus, queries, and qrels.
+

@@ -1,0 +1,111 @@
+schema_version: 1
+notes: >
+  Upload this file from Run Experiment -> Simulation Configuration to smoke-test
+  the main TextRAG-Lab execution paths end to end. It assumes OpenBookQA is
+  prepared in full mode and Ollama is running locally. API key can stay empty.
+  Increase sample_size only after this batch completes cleanly.
+simulations:
+  - name: e2e_openbookqa_hybrid_20
+    config:
+      dataset_id: openbookqa
+      dataset_mode: full
+      technique_id: Hybrid-RAG
+      benchmark_ids:
+        - QA Benchmark
+        - Answer accuracy
+        - MCQ Benchmark
+        - Latency
+      generator_mode: ollama
+      generator_model: llama3
+      sample_size: 100
+      temperature: 0.0
+      max_tokens: 256
+      chunk_size: 300
+      overlap: 50
+      top_k: 5
+      retriever_type: hybrid
+      embedding_model: sentence-transformers/all-MiniLM-L6-v2
+      reranker: none
+      bm25_weight: 0.5
+      dense_weight: 0.5
+
+  - name: e2e_openbookqa_hyde_10
+    config:
+      dataset_id: openbookqa
+      dataset_mode: full
+      technique_id: HyDE-RAG
+      benchmark_ids:
+        - QA Benchmark
+        - Answer accuracy
+        - MCQ Benchmark
+        - Latency
+      generator_mode: ollama
+      generator_model: llama3
+      sample_size: 50
+      temperature: 0.0
+      max_tokens: 256
+      hypothetical_max_tokens: 128
+      chunk_size: 300
+      overlap: 50
+      top_k: 5
+      retriever_type: dense
+      embedding_model: sentence-transformers/all-MiniLM-L6-v2
+      reranker: none
+
+  - name: e2e_openbookqa_compression_bm25_10
+    config:
+      dataset_id: openbookqa
+      dataset_mode: full
+      technique_id: Compression RAG
+      benchmark_ids:
+        - QA Benchmark
+        - Answer accuracy
+        - MCQ Benchmark
+        - Latency
+      generator_mode: ollama
+      generator_model: llama3
+      sample_size: 50
+      temperature: 0.0
+      max_tokens: 256
+      chunk_size: 300
+      overlap: 50
+      top_k: 5
+      candidate_count: 20
+      retriever_type: bm25
+      compression_mode: extractive_sentence
+      max_context_tokens: 160
+      compression_ratio: 0.5
+      embedding_model: sentence-transformers/all-MiniLM-L6-v2
+      reranker: none
+
+  - name: e2e_openbookqa_agentic_bm25_5
+    config:
+      dataset_id: openbookqa
+      dataset_mode: full
+      technique_id: Agentic Text-only RAG
+      benchmark_ids:
+        - QA Benchmark
+        - Answer accuracy
+        - MCQ Benchmark
+        - Latency
+      generator_mode: ollama
+      generator_model: llama3
+      sample_size: 50
+      temperature: 0.0
+      max_tokens: 256
+      chunk_size: 300
+      overlap: 50
+      top_k: 5
+      retriever_type: bm25
+      default_retrieval_backend: bm25
+      max_agent_steps: 3
+      top_k_per_step: 5
+      final_context_k: 8
+      agent_planning_mode: rule_based_plan
+      allow_query_rewrite: true
+      allow_context_compression: false
+      allow_evidence_verification: false
+      allow_confidence_check: false
+      stopping_policy: stop_after_max_steps
+      embedding_model: sentence-transformers/all-MiniLM-L6-v2
+      reranker: none

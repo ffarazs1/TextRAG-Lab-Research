@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "UNPUBLISHED candidate. repository-code is a proposed URL, not verified public availability. date-released is the original research freeze, not public publication."
+title: "TextRAG-Lab"
+version: "0.1.0"
+date-released: "2026-12-01"
+license: "MIT"
+authors:
+  - given-names: "Faraz"
+    family-names: "Masood"
+    alias: "ffarazs1"
+preferred-citation:
+  type: software
+  title: "TextRAG-Lab: A Local Workspace for Text-only Retrieval-Augmented Generation Experiments"
+  authors:
+    - given-names: "Faraz"
+      family-names: "Masood"
+      alias: "ffarazs1"
+  version: "0.1.0"
+  date-released: "2026-12-01"
+  license: "MIT"
+repository-code: "https://github.com/ffarazs1/TextRAG-Lab-Research"

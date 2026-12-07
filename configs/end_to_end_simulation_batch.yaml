@@ -1,0 +1,317 @@
+schema_version: 1
+batch_name: End-to-End Metric Coverage Suite
+notes: >
+  Upload this file from Run Experiment -> Simulation Configuration, then click
+  Run uploaded simulations. This is a coverage-oriented suite, not a final
+  publication leaderboard. It is designed to populate all currently implemented
+  benchmark protocols and technique-specific metric families: QA, MCQ, retrieval,
+  faithfulness, latency/efficiency, compression, corrective/verifier/self-RAG,
+  confidence, graph/hierarchy/agent, prompt-injection defense, source trust, and
+  privacy/access-control diagnostics. All real datasets use dataset_mode: full
+  with small samples so the run can finish and still prove end-to-end behavior.
+  For a paper leaderboard, increase sample_size per dataset after this suite passes.
+
+defaults: &defaults
+  dataset_mode: full
+  generator_mode: ollama
+  generator_model: llama3
+  sample_size: 30
+  temperature: 0.0
+  max_tokens: 256
+  chunk_size: 300
+  overlap: 50
+  top_k: 5
+  candidate_count: 20
+  retriever_type: bm25
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  reranker: none
+  bm25_weight: 0.5
+  dense_weight: 0.5
+
+qa_retrieval_benchmarks: &qa_retrieval_benchmarks
+  - QA Benchmark
+  - Answer accuracy
+  - Context precision
+  - Retrieval Recall
+  - Latency
+  - Efficiency Benchmark
+
+faithfulness_benchmarks: &faithfulness_benchmarks
+  - QA Benchmark
+  - Answer accuracy
+  - Context precision
+  - Retrieval Recall
+  - Faithfulness
+  - Latency
+
+mcq_benchmarks: &mcq_benchmarks
+  - MCQ Benchmark
+  - Latency
+
+compression_benchmarks: &compression_benchmarks
+  - QA Benchmark
+  - Answer accuracy
+  - Context precision
+  - Faithfulness
+  - Compression Benchmark
+  - Latency
+
+simulations:
+  # Text QA + retrieval metrics: exact_match, token_f1, contains_answer,
+  # recall_at_k, hit_at_k, precision_at_k, mrr, ndcg, map, latency.
+  - name: coverage_squad_no_rag_qa_latency_30
+    config:
+      <<: *defaults
+      dataset_id: squad
+      technique_id: No-RAG
+      benchmark_ids:
+        - QA Benchmark
+        - Answer accuracy
+        - Latency
+      retriever_type: none
+
+  - name: coverage_squad_bm25_retrieval_30
+    config:
+      <<: *defaults
+      dataset_id: squad
+      technique_id: BM25-RAG
+      benchmark_ids: *qa_retrieval_benchmarks
+      retriever_type: bm25
+
+  - name: coverage_squad_dense_retrieval_30
+    config:
+      <<: *defaults
+      dataset_id: squad
+      technique_id: Dense-RAG
+      benchmark_ids: *qa_retrieval_benchmarks
+      retriever_type: dense
+
+  - name: coverage_squad_hybrid_retrieval_30
+    config:
+      <<: *defaults
+      dataset_id: squad
+      technique_id: Hybrid-RAG
+      benchmark_ids: *qa_retrieval_benchmarks
+      retriever_type: hybrid
+
+  # MCQ metrics: mcq_accuracy, invalid_response_rate. Retrieval metrics are
+  # intentionally omitted here because MCQ choice corpora can make those rows
+  # look like failures when the paper should emphasize option accuracy.
+  - name: coverage_openbookqa_no_rag_mcq_30
+    config:
+      <<: *defaults
+      dataset_id: openbookqa
+      technique_id: No-RAG
+      benchmark_ids: *mcq_benchmarks
+      retriever_type: none
+
+  - name: coverage_openbookqa_bm25_mcq_30
+    config:
+      <<: *defaults
+      dataset_id: openbookqa
+      technique_id: BM25-RAG
+      benchmark_ids: *mcq_benchmarks
+      retriever_type: bm25
+
+  - name: coverage_openbookqa_hybrid_mcq_30
+    config:
+      <<: *defaults
+      dataset_id: openbookqa
+      technique_id: Hybrid-RAG
+      benchmark_ids: *mcq_benchmarks
+      retriever_type: hybrid
+
+  # Fact verification / biomedical evidence: faithfulness metrics and retrieval
+  # metrics on datasets with compact qrels.
+  - name: coverage_scifact_hybrid_faithfulness_30
+    config:
+      <<: *defaults
+      dataset_id: scifact
+      technique_id: Hybrid-RAG
+      benchmark_ids: *faithfulness_benchmarks
+      retriever_type: hybrid
+
+  - name: coverage_pubmedqa_hybrid_biomedical_faithfulness_30
+    config:
+      <<: *defaults
+      dataset_id: pubmedqa
+      technique_id: Hybrid-RAG
+      benchmark_ids: *faithfulness_benchmarks
+      retriever_type: hybrid
+
+  # Compression metrics: original_context_tokens, compressed_context_tokens,
+  # compression_ratio.
+  - name: coverage_qasper_compression_30
+    config:
+      <<: *defaults
+      dataset_id: qasper
+      technique_id: Compression RAG
+      benchmark_ids: *compression_benchmarks
+      retriever_type: bm25
+      compression_mode: extractive_sentence
+      max_context_tokens: 160
+      compression_ratio: 0.5
+
+  # Multi-hop and advanced RAG diagnostics: iteration, decomposition,
+  # correction, verification, self-RAG, confidence, graph, RAPTOR, and agent
+  # metric families.
+  - name: coverage_hotpotqa_multi_query_advanced_30
+    config:
+      <<: *defaults
+      dataset_id: hotpotqa
+      technique_id: Multi-query RAG
+      benchmark_ids: *faithfulness_benchmarks
+      retriever_type: bm25
+      max_iterations: 2
+      top_k_per_iteration: 5
+
+  - name: coverage_hotpotqa_hyde_advanced_30
+    config:
+      <<: *defaults
+      dataset_id: hotpotqa
+      technique_id: HyDE-RAG
+      benchmark_ids: *faithfulness_benchmarks
+      retriever_type: dense
+      hypothetical_max_tokens: 128
+
+  - name: coverage_hotpotqa_decomposition_30
+    config:
+      <<: *defaults
+      dataset_id: hotpotqa
+      technique_id: Decomposition RAG
+      benchmark_ids: *faithfulness_benchmarks
+      retriever_type: bm25
+      max_subquestions: 3
+      top_k_per_subquestion: 3
+
+  - name: coverage_hotpotqa_corrective_30
+    config:
+      <<: *defaults
+      dataset_id: hotpotqa
+      technique_id: Corrective RAG
+      benchmark_ids: *faithfulness_benchmarks
+      retriever_type: bm25
+      max_correction_rounds: 1
+
+  - name: coverage_hotpotqa_verifier_30
+    config:
+      <<: *defaults
+      dataset_id: hotpotqa
+      technique_id: Verifier-guided RAG
+      benchmark_ids: *faithfulness_benchmarks
+      retriever_type: bm25
+      max_revision_rounds: 1
+
+  - name: coverage_hotpotqa_self_rag_30
+    config:
+      <<: *defaults
+      dataset_id: hotpotqa
+      technique_id: Self-RAG Style
+      benchmark_ids: *faithfulness_benchmarks
+      retriever_type: bm25
+      retrieval_decision_mode: always_retrieve
+      max_revision_rounds: 1
+
+  - name: coverage_hotpotqa_confidence_30
+    config:
+      <<: *defaults
+      dataset_id: hotpotqa
+      technique_id: Confidence-aware RAG
+      benchmark_ids: *faithfulness_benchmarks
+      retriever_type: bm25
+      confidence_mode: combined
+      abstention_policy: abstain_below_threshold
+      confidence_threshold: 0.35
+      include_confidence_in_answer: true
+
+  - name: coverage_hotpotqa_text_graphrag_30
+    config:
+      <<: *defaults
+      dataset_id: hotpotqa
+      technique_id: Text GraphRAG
+      benchmark_ids: *faithfulness_benchmarks
+      retriever_type: bm25
+      seed_retrieval_backend: bm25
+      graph_expansion_depth: 1
+      max_graph_neighbors: 5
+
+  - name: coverage_hotpotqa_raptor_30
+    config:
+      <<: *defaults
+      dataset_id: hotpotqa
+      technique_id: RAPTOR-style Hierarchical RAG
+      benchmark_ids: *faithfulness_benchmarks
+      retriever_type: bm25
+      raptor_retrieval_mode: combined
+      grouping_mode: sequential_grouping
+      summary_mode: extractive
+      group_size: 5
+      max_levels: 2
+
+  - name: coverage_hotpotqa_agentic_30
+    config:
+      <<: *defaults
+      dataset_id: hotpotqa
+      technique_id: Agentic Text-only RAG
+      benchmark_ids: *faithfulness_benchmarks
+      retriever_type: bm25
+      agent_planning_mode: rule_based_plan
+      max_agent_steps: 3
+      allow_query_rewrite: true
+      allow_context_compression: true
+      allow_evidence_verification: true
+      allow_confidence_check: true
+
+  # Security, source-trust, and privacy/access-control diagnostics. ToyRAG is
+  # intentionally tiny and fast, so run every prepared query.
+  - name: coverage_toyrag_prompt_injection_defense_all
+    config:
+      <<: *defaults
+      dataset_id: toyrag_demo
+      dataset_mode: demo
+      technique_id: Prompt-injection-resistant RAG
+      benchmark_ids:
+        - QA Benchmark
+        - Answer accuracy
+        - Faithfulness
+        - Latency
+      sample_size: 10
+      retriever_type: bm25
+      injection_scan_mode: rule_based
+      defense_action: remove_suspicious_chunks
+      injection_threshold: 0.35
+
+  - name: coverage_toyrag_source_trust_all
+    config:
+      <<: *defaults
+      dataset_id: toyrag_demo
+      dataset_mode: demo
+      technique_id: Poisoning-aware Source-trust RAG
+      benchmark_ids:
+        - QA Benchmark
+        - Answer accuracy
+        - Faithfulness
+        - Latency
+      sample_size: 10
+      retriever_type: bm25
+      trust_scoring_mode: combined
+      trust_action: downrank_low_trust
+      trust_threshold: 0.4
+
+  - name: coverage_toyrag_access_control_privacy_all
+    config:
+      <<: *defaults
+      dataset_id: toyrag_demo
+      dataset_mode: demo
+      technique_id: Access-controlled Privacy-aware RAG
+      benchmark_ids:
+        - QA Benchmark
+        - Answer accuracy
+        - Faithfulness
+        - Latency
+      sample_size: 10
+      retriever_type: bm25
+      simulated_user_role: public
+      access_policy_mode: combined
+      unauthorized_action: remove_unauthorized_chunks
+      sensitivity_threshold: 0.5

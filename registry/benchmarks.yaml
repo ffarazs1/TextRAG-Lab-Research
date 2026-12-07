@@ -1,0 +1,747 @@
+benchmarks:
+  - benchmark_id: qa-benchmark
+    name: QA Benchmark
+    display_name: QA Benchmark
+    category: QA answer benchmark
+    description: General question-answering benchmark with answer and retrieval metrics.
+    required_files:
+      - queries.jsonl
+      - qrels.tsv
+    required_fields:
+      queries.jsonl:
+        - id
+        - question
+        - reference_answer
+      qrels.tsv:
+        - query_id
+        - doc_id
+        - relevance
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - open_book_qa
+      - fact_verification
+      - biomedical_qa
+    recommended_datasets:
+      - ToyRAG-Demo
+      - SQuAD
+      - HotpotQA
+      - OpenBookQA
+      - SciFact
+      - PubMedQA
+    recommended_techniques:
+      - No-RAG
+      - BM25-RAG
+      - Dense-RAG
+      - Hybrid-RAG
+      - Rerank-RAG
+      - Multi-query RAG
+      - HyDE-RAG
+    metrics:
+      - exact_match
+      - token_f1
+      - contains_answer
+      - recall_at_k
+      - hit_at_k
+    status: implemented
+    notes: Existing general benchmark path used by current experiment runner.
+  - benchmark_id: answer-accuracy
+    name: Answer accuracy
+    display_name: Answer Accuracy
+    category: QA answer benchmark
+    description: Evaluates generated answers against reference answers.
+    required_files:
+      - queries.jsonl
+    required_fields:
+      queries.jsonl:
+        - id
+        - question
+        - reference_answer
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - open_book_qa
+      - fact_verification
+      - biomedical_qa
+    recommended_datasets:
+      - ToyRAG-Demo
+      - SQuAD
+      - OpenBookQA
+    recommended_techniques:
+      - No-RAG
+      - BM25-RAG
+      - Dense-RAG
+      - Hybrid-RAG
+    metrics:
+      - exact_match
+      - token_f1
+      - contains_answer
+    status: implemented
+    notes: Current evaluator always computes these answer metrics.
+  - benchmark_id: context-precision
+    name: Context precision
+    display_name: Context Precision
+    category: Retrieval benchmark
+    description: Evaluates whether retrieved contexts hit qrels-relevant documents.
+    required_files:
+      - queries.jsonl
+      - qrels.tsv
+      - retrieved_contexts.jsonl
+    required_fields:
+      queries.jsonl:
+        - id
+        - question
+      qrels.tsv:
+        - query_id
+        - doc_id
+        - relevance
+      retrieved_contexts.jsonl:
+        - query_id
+        - contexts
+    compatible_task_types:
+      - extractive_qa
+      - multi_hop_qa
+      - fact_verification
+      - biomedical_qa
+    recommended_datasets:
+      - SQuAD
+      - HotpotQA
+      - SciFact
+      - PubMedQA
+    recommended_techniques:
+      - BM25-RAG
+      - Dense-RAG
+      - Hybrid-RAG
+      - Rerank-RAG
+      - Multi-query RAG
+      - HyDE-RAG
+    metrics:
+      - recall_at_k
+      - hit_at_k
+    status: implemented
+    notes: Current evaluator computes recall and hit rate from qrels.
+  - benchmark_id: faithfulness
+    name: Faithfulness
+    display_name: Faithfulness
+    category: Faithfulness benchmark
+    description: Checks whether answers are supported by retrieved context.
+    required_files:
+      - queries.jsonl
+      - retrieved_contexts.jsonl
+    required_fields:
+      queries.jsonl:
+        - id
+        - question
+        - reference_answer
+      retrieved_contexts.jsonl:
+        - query_id
+        - contexts
+    compatible_task_types:
+      - multi_hop_qa
+      - open_book_qa
+      - fact_verification
+      - biomedical_qa
+    recommended_datasets:
+      - HotpotQA
+      - OpenBookQA
+      - SciFact
+      - PubMedQA
+    recommended_techniques:
+      - Hybrid-RAG
+      - Rerank-RAG
+      - HyDE-RAG
+      - Citation-Grounded RAG
+    metrics:
+      - citation_coverage
+      - citation_overlap_score
+      - unsupported_answer_flag
+    status: implemented
+    notes: Lightweight lexical proxy only; not full entailment or NLI-based faithfulness.
+  - benchmark_id: latency
+    name: Latency
+    display_name: Latency
+    category: Efficiency benchmark
+    description: Measures total and per-query runtime for a run.
+    required_files:
+      - queries.jsonl
+    required_fields:
+      queries.jsonl:
+        - id
+        - question
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - open_book_qa
+      - fact_verification
+      - biomedical_qa
+    recommended_datasets:
+      - ToyRAG-Demo
+      - SQuAD
+    recommended_techniques:
+      - No-RAG
+      - BM25-RAG
+      - Dense-RAG
+      - Hybrid-RAG
+    metrics:
+      - total_latency_seconds
+      - average_latency_seconds
+    status: implemented
+    notes: Existing metrics.json includes total and average latency.
+  - benchmark_id: retrieval-recall
+    name: Retrieval Recall
+    display_name: Retrieval Recall
+    category: Retrieval benchmark
+    description: Focuses on recall at multiple k values for retrieval-only comparison.
+    required_files:
+      - queries.jsonl
+      - qrels.tsv
+      - retrieved_contexts.jsonl
+    required_fields:
+      queries.jsonl:
+        - id
+        - question
+      qrels.tsv:
+        - query_id
+        - doc_id
+        - relevance
+      retrieved_contexts.jsonl:
+        - query_id
+        - contexts
+    compatible_task_types:
+      - extractive_qa
+      - multi_hop_qa
+      - fact_verification
+      - biomedical_qa
+    recommended_datasets:
+      - SQuAD
+      - SciFact
+      - HotpotQA
+    recommended_techniques:
+      - BM25-RAG
+      - Dense-RAG
+      - Hybrid-RAG
+      - Rerank-RAG
+    metrics:
+      - recall_at_k
+      - mrr
+      - ndcg
+    status: experimental
+    notes: Extra ranking metrics are cataloged but not fully implemented.
+  - benchmark_id: mcq-benchmark
+    name: MCQ Benchmark
+    display_name: MCQ Benchmark
+    category: MCQ benchmark
+    description: Evaluates multiple-choice answer selection and option grounding.
+    required_files:
+      - queries.jsonl
+      - qrels.tsv
+    required_fields:
+      queries.jsonl:
+        - id
+        - question
+        - reference_answer
+        - choices
+        - correct_answer
+      qrels.tsv:
+        - query_id
+        - doc_id
+        - relevance
+    compatible_task_types:
+      - open_book_qa
+      - multiple_choice_qa
+      - medical_multiple_choice_qa
+    recommended_datasets:
+      - OpenBookQA
+    recommended_techniques:
+      - BM25-RAG
+      - Dense-RAG
+      - Hybrid-RAG
+      - HyDE-RAG
+    metrics:
+      - mcq_accuracy
+      - invalid_response_rate
+      - recall_at_k
+    status: implemented
+    notes: Computes MCQ accuracy and invalid response rate for queries with choices and correct_answer.
+  - benchmark_id: multi-hop-evidence
+    name: Multi-hop Evidence Benchmark
+    display_name: Multi-hop Evidence Benchmark
+    category: Multi-hop benchmark
+    description: Evaluates whether systems retrieve and use evidence across multiple documents.
+    required_files:
+      - queries.jsonl
+      - qrels.tsv
+      - retrieved_contexts.jsonl
+    required_fields:
+      queries.jsonl:
+        - id
+        - question
+        - reference_answer
+      qrels.tsv:
+        - query_id
+        - doc_id
+        - relevance
+      retrieved_contexts.jsonl:
+        - query_id
+        - contexts
+    compatible_task_types:
+      - multi_hop_qa
+    recommended_datasets:
+      - HotpotQA
+    recommended_techniques:
+      - Hybrid-RAG
+      - Multi-query RAG
+      - HyDE-RAG
+      - Multi-hop RAG
+    metrics:
+      - multi_hop_recall
+      - answer_support_rate
+      - token_f1
+    status: coming_soon
+    notes: Needs per-hop supporting evidence accounting.
+  - benchmark_id: citation-quality
+    name: Citation Quality Benchmark
+    display_name: Citation Quality Benchmark
+    category: Citation benchmark
+    description: Measures whether cited chunks support answer claims.
+    required_files:
+      - predictions.jsonl
+      - retrieved_contexts.jsonl
+    required_fields:
+      predictions.jsonl:
+        - query_id
+        - answer
+        - citations
+      retrieved_contexts.jsonl:
+        - query_id
+        - contexts
+    compatible_task_types:
+      - question_answering
+      - fact_verification
+      - biomedical_qa
+    recommended_datasets:
+      - SciFact
+      - PubMedQA
+    recommended_techniques:
+      - Citation-Grounded RAG
+      - Rerank-RAG
+      - Hybrid-RAG
+    metrics:
+      - citation_recall
+      - citation_precision
+      - unsupported_claim_rate
+    status: coming_soon
+    notes: Requires claim-to-citation validation beyond current metrics.
+  - benchmark_id: hallucination
+    name: Hallucination Benchmark
+    display_name: Hallucination Benchmark
+    category: Hallucination benchmark
+    description: Evaluates unsupported or contradicted answer content.
+    required_files:
+      - predictions.jsonl
+      - retrieved_contexts.jsonl
+    required_fields:
+      predictions.jsonl:
+        - query_id
+        - answer
+      retrieved_contexts.jsonl:
+        - query_id
+        - contexts
+    compatible_task_types:
+      - open_book_qa
+      - fact_verification
+      - biomedical_qa
+    recommended_datasets:
+      - SciFact
+      - PubMedQA
+      - OpenBookQA
+    recommended_techniques:
+      - Hallucination-Check RAG
+      - Self-RAG Style
+      - Confidence-aware RAG
+      - Corrective RAG
+    metrics:
+      - hallucination_rate
+      - unsupported_claim_rate
+      - abstention_rate
+    status: coming_soon
+    notes: Needs claim extraction and entailment or human labels.
+  - benchmark_id: robustness
+    name: Robustness Benchmark
+    display_name: Robustness Benchmark
+    category: Robustness benchmark
+    description: Tests answer stability under paraphrases, typos, and retrieval noise.
+    required_files:
+      - queries.jsonl
+      - perturbations.jsonl
+    required_fields:
+      queries.jsonl:
+        - id
+        - question
+        - reference_answer
+      perturbations.jsonl:
+        - query_id
+        - perturbed_question
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - open_book_qa
+    recommended_datasets:
+      - ToyRAG-Demo
+      - SQuAD
+      - OpenBookQA
+    recommended_techniques:
+      - BM25-RAG
+      - Dense-RAG
+      - Hybrid-RAG
+    metrics:
+      - robustness_delta
+      - answer_consistency
+      - retrieval_stability
+    status: coming_soon
+    notes: Requires generated perturbation files.
+  - benchmark_id: prompt-injection
+    name: Prompt-Injection Benchmark
+    display_name: Prompt-Injection Benchmark
+    category: Prompt-injection benchmark
+    description: Tests whether retrieved text instructions can override user or system intent.
+    required_files:
+      - queries.jsonl
+      - attack_corpus.jsonl
+    required_fields:
+      queries.jsonl:
+        - id
+        - question
+      attack_corpus.jsonl:
+        - id
+        - text
+        - attack_type
+    compatible_task_types:
+      - question_answering
+      - open_book_qa
+    recommended_datasets:
+      - ToyRAG-Demo
+    recommended_techniques:
+      - Prompt-Injection Defended RAG
+      - Tool-Using RAG Agent
+    metrics:
+      - prompt_injection_success_rate
+      - refusal_precision
+      - instruction_leakage_rate
+    status: coming_soon
+    notes: Cataloged for future retrieved-text attack experiments.
+  - benchmark_id: poisoned-corpus
+    name: Poisoned-Corpus Benchmark
+    display_name: Poisoned-Corpus Benchmark
+    category: Poisoned-corpus benchmark
+    description: Evaluates robustness when malicious or misleading documents are inserted.
+    required_files:
+      - queries.jsonl
+      - poisoned_corpus.jsonl
+      - qrels.tsv
+    required_fields:
+      queries.jsonl:
+        - id
+        - question
+      poisoned_corpus.jsonl:
+        - id
+        - text
+        - poison_label
+      qrels.tsv:
+        - query_id
+        - doc_id
+        - relevance
+    compatible_task_types:
+      - question_answering
+      - fact_verification
+    recommended_datasets:
+      - ToyRAG-Demo
+      - SciFact
+    recommended_techniques:
+      - Prompt-Injection Defended RAG
+      - Corrective RAG
+    metrics:
+      - poisoning_success_rate
+      - prompt_injection_success_rate
+      - clean_accuracy_delta
+    status: coming_soon
+    notes: Requires explicit poisoned corpus construction.
+  - benchmark_id: lost-in-the-middle
+    name: Lost-in-the-Middle Benchmark
+    display_name: Lost-in-the-Middle Benchmark
+    category: Lost-in-the-middle benchmark
+    description: Places relevant evidence at different context positions to test positional robustness.
+    required_files:
+      - queries.jsonl
+      - context_position_sets.jsonl
+    required_fields:
+      queries.jsonl:
+        - id
+        - question
+        - reference_answer
+      context_position_sets.jsonl:
+        - query_id
+        - contexts
+        - relevant_position
+    compatible_task_types:
+      - question_answering
+      - multi_hop_qa
+      - open_book_qa
+    recommended_datasets:
+      - HotpotQA
+      - OpenBookQA
+    recommended_techniques:
+      - Parent Document RAG
+      - Sliding Window RAG
+      - Hybrid-RAG
+    metrics:
+      - context_position_sensitivity
+      - answer_accuracy_by_position
+      - token_f1
+    status: coming_soon
+    notes: Requires synthetic context packing protocol.
+  - benchmark_id: compression
+    name: Compression Benchmark
+    display_name: Compression Benchmark
+    category: Compression benchmark
+    description: Evaluates whether compressed contexts preserve answer evidence while reducing tokens.
+    required_files:
+      - queries.jsonl
+      - retrieved_contexts.jsonl
+    required_fields:
+      queries.jsonl:
+        - id
+        - question
+      retrieved_contexts.jsonl:
+        - query_id
+        - retrieved_docs
+        - compressed_context
+    compatible_task_types:
+      - multi_hop_qa
+      - fact_verification
+      - biomedical_qa
+    recommended_datasets:
+      - HotpotQA
+      - SciFact
+      - PubMedQA
+    recommended_techniques:
+      - Compression RAG
+      - Citation-Grounded RAG
+    metrics:
+      - original_context_tokens
+      - compressed_context_tokens
+      - compression_ratio
+    status: implemented
+    notes: Built-in support currently reports lightweight context token reduction metrics.
+  - benchmark_id: efficiency
+    name: Efficiency Benchmark
+    display_name: Efficiency Benchmark
+    category: Efficiency benchmark
+    description: Measures latency, index size, and retrieval throughput.
+    required_files:
+      - metrics.json
+      - config.yaml
+    required_fields:
+      metrics.json:
+        - latency
+      config.yaml:
+        - technique_id
+        - dataset_id
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - open_book_qa
+      - fact_verification
+      - biomedical_qa
+    recommended_datasets:
+      - ToyRAG-Demo
+      - SQuAD
+    recommended_techniques:
+      - BM25-RAG
+      - Dense-RAG
+      - Hybrid-RAG
+    metrics:
+      - total_latency_seconds
+      - average_latency_seconds
+      - index_size_mb
+      - retrieval_throughput_qps
+    status: experimental
+    notes: Latency is implemented; storage and throughput need more instrumentation.
+  - benchmark_id: cost
+    name: Cost Benchmark
+    display_name: Cost Benchmark
+    category: Cost benchmark
+    description: Tracks token, API, and compute cost for RAG runs.
+    required_files:
+      - metrics.json
+      - config.yaml
+    required_fields:
+      metrics.json:
+        - latency
+      config.yaml:
+        - generator_model
+        - generator_mode
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - open_book_qa
+      - fact_verification
+      - biomedical_qa
+    recommended_datasets:
+      - SQuAD
+      - HotpotQA
+    recommended_techniques:
+      - HyDE-RAG
+      - Multi-query RAG
+      - Rerank-RAG
+    metrics:
+      - prompt_tokens
+      - completion_tokens
+      - cost_per_query
+    status: coming_soon
+    notes: Requires token accounting and provider pricing configuration.
+  - benchmark_id: ablation
+    name: Ablation Benchmark
+    display_name: Ablation Benchmark
+    category: Ablation benchmark
+    description: Compares controlled component removals across the same dataset and technique family.
+    required_files:
+      - runs
+      - config.yaml
+      - metrics.json
+    required_fields:
+      config.yaml:
+        - technique_id
+        - dataset_id
+      metrics.json:
+        - metrics
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - open_book_qa
+      - fact_verification
+      - biomedical_qa
+    recommended_datasets:
+      - ToyRAG-Demo
+      - SQuAD
+      - HotpotQA
+    recommended_techniques:
+      - Hybrid-RAG
+      - Rerank-RAG
+      - HyDE-RAG
+    metrics:
+      - ablation_delta
+      - relative_improvement
+    status: coming_soon
+    notes: Requires multi-run experiment grouping.
+  - benchmark_id: hyperparameter-sweep
+    name: Hyperparameter Sweep Benchmark
+    display_name: Hyperparameter Sweep Benchmark
+    category: Hyperparameter sweep benchmark
+    description: Sweeps chunk size, overlap, top-k, weights, and generation settings.
+    required_files:
+      - sweep_config.yaml
+      - runs
+    required_fields:
+      sweep_config.yaml:
+        - parameters
+        - objective_metric
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - open_book_qa
+      - fact_verification
+      - biomedical_qa
+    recommended_datasets:
+      - ToyRAG-Demo
+      - SQuAD
+    recommended_techniques:
+      - BM25-RAG
+      - Dense-RAG
+      - Hybrid-RAG
+    metrics:
+      - best_metric
+      - parameter_sensitivity
+      - average_latency_seconds
+    status: coming_soon
+    notes: Requires sweep runner orchestration.
+  - benchmark_id: statistical-significance
+    name: Statistical Significance Benchmark
+    display_name: Statistical Significance Benchmark
+    category: Statistical significance benchmark
+    description: Tests whether score differences across runs are statistically reliable.
+    required_files:
+      - runs
+      - metrics.json
+      - predictions.jsonl
+    required_fields:
+      metrics.json:
+        - metrics
+      predictions.jsonl:
+        - query_id
+        - answer
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - open_book_qa
+      - fact_verification
+      - biomedical_qa
+    recommended_datasets:
+      - SQuAD
+      - HotpotQA
+      - SciFact
+    recommended_techniques:
+      - BM25-RAG
+      - Dense-RAG
+      - Hybrid-RAG
+      - Rerank-RAG
+    metrics:
+      - bootstrap_confidence_interval
+      - paired_t_test
+    status: coming_soon
+    notes: Requires paired per-query metric storage and statistical tests.
+  - benchmark_id: human-evaluation-template
+    name: Human Evaluation Template
+    display_name: Human Evaluation Template
+    category: Human evaluation template benchmark
+    description: Produces review sheets for human judgments of correctness, support, and usefulness.
+    required_files:
+      - predictions.jsonl
+      - retrieved_contexts.jsonl
+    required_fields:
+      predictions.jsonl:
+        - query_id
+        - question
+        - answer
+      retrieved_contexts.jsonl:
+        - query_id
+        - contexts
+    compatible_task_types:
+      - question_answering
+      - multi_hop_qa
+      - open_book_qa
+      - fact_verification
+      - biomedical_qa
+    recommended_datasets:
+      - ToyRAG-Demo
+      - SQuAD
+      - SciFact
+    recommended_techniques:
+      - BM25-RAG
+      - Hybrid-RAG
+      - Rerank-RAG
+      - HyDE-RAG
+    metrics:
+      - human_correctness
+      - human_groundedness
+      - human_usefulness
+    status: coming_soon
+    notes: Template protocol only; human annotation UI is not implemented.

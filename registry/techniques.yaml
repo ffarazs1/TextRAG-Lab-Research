@@ -1,0 +1,1383 @@
+techniques:
+  - technique_id: No-RAG
+    name: No-RAG
+    display_name: No-RAG
+    category: Baselines
+    description: Generator-only baseline without retrieval.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+    optional_components:
+      - openrouter_generator
+      - ollama_generator
+    recommended_datasets:
+      - ToyRAG-Demo
+      - OpenBookQA
+    recommended_benchmarks:
+      - MCQ Benchmark
+      - QA Benchmark
+      - Answer accuracy
+      - Latency
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - open_book_qa
+      - fact_verification
+      - biomedical_qa
+    implementation_module: textrag_lab.techniques.no_rag
+    estimated_runtime: low
+    notes: Useful as a control for generator-only behavior.
+    requirements:
+      dataset: true
+      chunks: false
+      bm25_index: false
+      faiss_index: false
+      reranker: false
+      generator: false
+  - technique_id: bm25-rag
+    name: BM25-RAG
+    display_name: BM25-RAG
+    category: Basic retrieval RAG
+    description: Sparse lexical retrieval baseline using BM25 over text chunks.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - bm25_index
+    optional_components:
+      - openrouter_generator
+    recommended_datasets:
+      - SQuAD
+      - OpenBookQA
+      - ToyRAG-Demo
+    recommended_benchmarks:
+      - QA Benchmark
+      - Answer accuracy
+      - Context precision
+      - Latency
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - open_book_qa
+    implementation_module: textrag_lab.techniques.bm25_rag
+    estimated_runtime: low
+    notes: Good first retrieval baseline and fully local with mock generation.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: true
+      faiss_index: false
+      reranker: false
+      generator: false
+  - technique_id: dense-rag
+    name: Dense-RAG
+    display_name: Dense-RAG
+    category: Basic retrieval RAG
+    description: Dense FAISS retrieval over sentence-transformer embeddings.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - faiss_index
+    optional_components:
+      - embedding_model
+      - openrouter_generator
+    recommended_datasets:
+      - SQuAD
+      - SciFact
+      - PubMedQA
+      - OpenBookQA
+    recommended_benchmarks:
+      - QA Benchmark
+      - Answer accuracy
+      - Context precision
+      - Latency
+    compatible_task_types:
+      - extractive_qa
+      - fact_verification
+      - biomedical_qa
+      - open_book_qa
+    implementation_module: textrag_lab.techniques.dense_rag
+    estimated_runtime: medium
+    notes: Requires sentence-transformers and faiss-cpu.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: false
+      faiss_index: true
+      reranker: false
+      generator: false
+  - technique_id: hybrid-rag
+    name: Hybrid-RAG
+    display_name: Hybrid-RAG
+    category: Basic retrieval RAG
+    description: Combines BM25 and dense FAISS retrieval scores.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - bm25_index
+      - faiss_index
+    optional_components:
+      - bm25_weight
+      - dense_weight
+      - openrouter_generator
+    recommended_datasets:
+      - HotpotQA
+      - OpenBookQA
+      - SciFact
+      - PubMedQA
+      - ToyRAG-Demo
+    recommended_benchmarks:
+      - QA Benchmark
+      - Answer accuracy
+      - Faithfulness
+      - Context precision
+      - Latency
+    compatible_task_types:
+      - question_answering
+      - multi_hop_qa
+      - open_book_qa
+      - fact_verification
+      - biomedical_qa
+    implementation_module: textrag_lab.techniques.hybrid_rag
+    estimated_runtime: medium
+    notes: Strong default when lexical and semantic matching both matter.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: true
+      faiss_index: true
+      reranker: false
+      generator: false
+  - technique_id: rerank-rag
+    name: Rerank-RAG
+    display_name: Rerank-RAG
+    category: Reranking RAG
+    description: Retrieves candidates and reranks them with a cross-encoder.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - bm25_or_faiss_index
+      - reranker
+    optional_components:
+      - candidate_count
+      - candidate_retriever
+      - openrouter_generator
+    recommended_datasets:
+      - SciFact
+      - SQuAD
+      - HotpotQA
+      - PubMedQA
+    recommended_benchmarks:
+      - QA Benchmark
+      - Answer accuracy
+      - Faithfulness
+      - Context precision
+      - Latency
+    compatible_task_types:
+      - extractive_qa
+      - multi_hop_qa
+      - fact_verification
+      - biomedical_qa
+    implementation_module: textrag_lab.techniques.rerank_rag
+    estimated_runtime: high
+    notes: More accurate but slower than single-stage retrieval.
+    requirements:
+      dataset: true
+      chunks: true
+      any_retriever_index:
+        - bm25_index
+        - faiss_index
+      reranker: true
+      generator: false
+  - technique_id: multi-query-rag
+    name: Multi-query RAG
+    display_name: Multi-query RAG
+    category: Query transformation RAG
+    description: Expands a question into multiple retrieval queries before BM25 retrieval.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - bm25_index
+    optional_components:
+      - query_generator
+      - openrouter_generator
+    recommended_datasets:
+      - HotpotQA
+      - SQuAD
+      - ToyRAG-Demo
+    recommended_benchmarks:
+      - QA Benchmark
+      - Answer accuracy
+      - Context precision
+      - Latency
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+    implementation_module: textrag_lab.techniques.multi_query_rag
+    estimated_runtime: medium
+    notes: Current implementation uses lightweight text-only query variants.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: true
+      faiss_index: false
+      reranker: false
+      generator: false
+  - technique_id: hyde-rag
+    name: HyDE-RAG
+    display_name: HyDE-RAG
+    category: Query transformation RAG
+    description: Generates a hypothetical answer document and retrieves against it.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - bm25_or_faiss_index
+      - generator
+    optional_components:
+      - retriever_backend
+      - hypothetical_max_tokens
+    recommended_datasets:
+      - HotpotQA
+      - SciFact
+      - PubMedQA
+      - OpenBookQA
+      - ToyRAG-Demo
+    recommended_benchmarks:
+      - QA Benchmark
+      - Answer accuracy
+      - Faithfulness
+      - Context precision
+      - Latency
+    compatible_task_types:
+      - question_answering
+      - multi_hop_qa
+      - open_book_qa
+      - fact_verification
+      - biomedical_qa
+    implementation_module: textrag_lab.techniques.hyde_rag
+    estimated_runtime: high
+    notes: Requires generation for the retrieval-only hypothetical document.
+    requirements:
+      dataset: true
+      chunks: true
+      any_retriever_index:
+        - bm25_index
+        - faiss_index
+      reranker: false
+      generator: true
+  - technique_id: lexical-keyword-baseline
+    name: Lexical Keyword Baseline
+    display_name: Lexical Keyword Baseline
+    category: Baselines
+    description: Simple keyword overlap retrieval baseline for sanity checks.
+    status: experimental
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+    optional_components:
+      - stopword_filter
+    recommended_datasets:
+      - ToyRAG-Demo
+      - SQuAD
+    recommended_benchmarks:
+      - Context precision
+      - Latency
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+    estimated_runtime: low
+    notes: Cataloged for comparison with BM25; not implemented.
+  - technique_id: oracle-context-rag
+    name: Oracle Context RAG
+    display_name: Oracle Context RAG
+    category: Baselines
+    description: Uses qrels to inject gold context for upper-bound analysis.
+    status: experimental
+    text_only: true
+    requires:
+      - dataset
+      - qrels
+    optional_components:
+      - openrouter_generator
+    recommended_datasets:
+      - SQuAD
+      - HotpotQA
+      - SciFact
+    recommended_benchmarks:
+      - Answer accuracy
+      - Faithfulness
+    compatible_task_types:
+      - extractive_qa
+      - multi_hop_qa
+      - fact_verification
+    estimated_runtime: low
+    notes: Intended for diagnostics, not as a deployable RAG method.
+  - technique_id: parent-document-rag
+    name: Parent Document RAG
+    display_name: Parent Document RAG
+    category: Context construction and compression RAG
+    description: Retrieves chunks but expands them to parent documents for answer generation.
+    status: experimental
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - retriever_index
+    optional_components:
+      - parent_window_size
+      - openrouter_generator
+    recommended_datasets:
+      - HotpotQA
+      - PubMedQA
+    recommended_benchmarks:
+      - Answer accuracy
+      - Faithfulness
+      - Context precision
+    compatible_task_types:
+      - multi_hop_qa
+      - biomedical_qa
+    estimated_runtime: medium
+    notes: Helps when answer evidence spans surrounding text.
+  - technique_id: compression_rag
+    name: Compression RAG
+    display_name: Compression RAG
+    category: context_construction
+    description: Retrieves candidate chunks with BM25, dense, or hybrid retrieval and compresses them before generation.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - retriever_index
+    optional_components:
+      - compression_mode
+      - max_context_tokens
+      - compression_ratio
+      - number_of_candidate_chunks
+      - bm25_weight
+      - dense_weight
+      - openrouter_generator
+    recommended_datasets:
+      - ToyRAG-Demo
+      - SQuAD
+      - SciFact
+      - PubMedQA
+      - HotpotQA
+    recommended_benchmarks:
+      - QA Benchmark
+      - Compression
+      - Faithfulness
+      - Latency
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - fact_verification
+      - biomedical_qa
+      - multi_hop_qa
+      - open_book_qa
+    implementation_module: textrag_lab.techniques.compression_rag
+    estimated_runtime: medium
+    notes: Lightweight sentence-level compression; not a learned compressor.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: false
+      faiss_index: false
+      any_retriever_index:
+        - bm25_index
+        - faiss_index
+      reranker: false
+      generator: true
+  - technique_id: sliding-window-rag
+    name: Sliding Window RAG
+    display_name: Sliding Window RAG
+    category: Context construction and compression RAG
+    description: Builds context from adjacent chunk windows around retrieved hits.
+    status: coming_soon
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - retriever_index
+    optional_components:
+      - window_radius
+    recommended_datasets:
+      - HotpotQA
+      - PubMedQA
+    recommended_benchmarks:
+      - Answer accuracy
+      - Faithfulness
+    compatible_task_types:
+      - multi_hop_qa
+      - biomedical_qa
+    estimated_runtime: medium
+    notes: Useful for long-form source documents.
+  - technique_id: reciprocal-rank-fusion-rag
+    name: Reciprocal Rank Fusion RAG
+    display_name: Reciprocal Rank Fusion RAG
+    category: Multi-document and fusion RAG
+    description: Fuses ranked lists from multiple retrievers using reciprocal rank fusion.
+    status: coming_soon
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - multiple_retriever_indexes
+    optional_components:
+      - fusion_k
+      - openrouter_generator
+    recommended_datasets:
+      - HotpotQA
+      - SciFact
+    recommended_benchmarks:
+      - Context precision
+      - Answer accuracy
+      - Latency
+    compatible_task_types:
+      - multi_hop_qa
+      - fact_verification
+    estimated_runtime: medium
+    notes: Good umbrella method for hybrid and ensemble retrieval.
+  - technique_id: late-fusion-rag
+    name: Late Fusion RAG
+    display_name: Late Fusion RAG
+    category: Multi-document and fusion RAG
+    description: Generates or scores answers from separate context sets and merges evidence late.
+    status: coming_soon
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - multiple_retriever_indexes
+      - generator
+    optional_components:
+      - answer_selector
+    recommended_datasets:
+      - HotpotQA
+      - OpenBookQA
+    recommended_benchmarks:
+      - Answer accuracy
+      - Faithfulness
+      - Latency
+    compatible_task_types:
+      - multi_hop_qa
+      - open_book_qa
+    estimated_runtime: high
+    notes: Cataloged for multi-evidence answer synthesis research.
+  - technique_id: iterative_rag
+    name: Iterative RAG
+    display_name: Iterative RAG
+    category: iterative_reasoning
+    description: Performs multiple retrieval and query-refinement rounds before final answer generation.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - bm25_or_faiss_index
+      - generator
+    optional_components:
+      - retrieval_backend
+      - max_iterations
+      - top_k_per_iteration
+      - query_refinement_mode
+      - evidence_merge_mode
+      - final_top_k
+    recommended_datasets:
+      - HotpotQA
+      - SciFact
+      - SQuAD
+      - PubMedQA
+    recommended_benchmarks:
+      - QA Benchmark
+      - Retrieval Benchmark
+      - Efficiency Benchmark
+      - Faithfulness
+      - Latency
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - fact_verification
+      - biomedical_qa
+    implementation_module: textrag_lab.techniques.iterative_rag
+    estimated_runtime: high
+    notes: Uses lightweight query refinement by default; generator-based refinement is optional.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: false
+      faiss_index: false
+      any_retriever_index:
+        - bm25_index
+        - faiss_index
+      reranker: false
+      generator: true
+  - technique_id: chain-of-thought-rag
+    name: Chain-of-Thought RAG
+    display_name: Chain-of-Thought RAG
+    category: Iterative and reasoning RAG
+    description: Uses explicit text reasoning traces over retrieved evidence.
+    status: coming_soon
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - retriever_index
+      - generator
+    optional_components:
+      - reasoning_prompt
+      - verifier
+    recommended_datasets:
+      - OpenBookQA
+      - HotpotQA
+    recommended_benchmarks:
+      - Answer accuracy
+      - Faithfulness
+    compatible_task_types:
+      - open_book_qa
+      - multi_hop_qa
+    estimated_runtime: high
+    notes: Should expose final grounded answers and avoid overvaluing hidden reasoning.
+  - technique_id: decomposition_rag
+    name: Decomposition RAG
+    display_name: Decomposition RAG
+    category: iterative_reasoning
+    description: Decomposes a complex question into sub-questions, retrieves for each, and synthesizes a final answer.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - bm25_or_faiss_index
+    optional_components:
+      - retrieval_backend
+      - decomposition_mode
+      - max_subquestions
+      - top_k_per_subquestion
+      - evidence_merge_mode
+      - final_top_k
+      - openrouter_generator
+    recommended_datasets:
+      - HotpotQA
+      - SciFact
+      - SQuAD
+      - PubMedQA
+    recommended_benchmarks:
+      - QA Benchmark
+      - Retrieval Benchmark
+      - Efficiency Benchmark
+      - Faithfulness
+      - Latency
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - fact_verification
+      - biomedical_qa
+    implementation_module: textrag_lab.techniques.decomposition_rag
+    estimated_runtime: high
+    notes: Uses rule-based or keyword decomposition locally; generator-based sub-questions require a configured generator.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: false
+      faiss_index: false
+      any_retriever_index:
+        - bm25_index
+        - faiss_index
+      reranker: false
+      generator: false
+  - technique_id: corrective_rag
+    name: Corrective RAG
+    display_name: Corrective RAG
+    category: corrective_reflective
+    description: Retrieves evidence, checks evidence sufficiency, and applies query correction, fallback retrieval, or abstention when evidence is weak.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - retriever_index
+      - evidence_sufficiency_check
+    optional_components:
+      - fallback_retriever
+      - rewrite_prompt
+      - generator_judge
+      - abstention_policy
+    recommended_datasets:
+      - SciFact
+      - HotpotQA
+      - SQuAD
+      - PubMedQA
+      - BEIR-SciFact
+    recommended_benchmarks:
+      - QA Benchmark
+      - Retrieval Benchmark
+      - Faithfulness Benchmark
+      - Efficiency Benchmark
+    compatible_task_types:
+      - fact_verification
+      - retrieval_fact_verification
+      - extractive_qa
+      - multi_hop_qa
+      - biomedical_qa
+      - question_answering
+    implementation_module: textrag_lab.techniques.corrective_rag
+    estimated_runtime: high
+    notes: Uses lightweight lexical and retrieval-score sufficiency checks; generator judging requires OpenRouter or Ollama.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: false
+      faiss_index: false
+      any_retriever_index:
+        - bm25_index
+        - faiss_index
+      reranker: false
+      generator: false
+  - technique_id: verifier_rag
+    name: Verifier-guided RAG
+    display_name: Verifier-guided RAG
+    category: corrective_reflective
+    description: Generates an answer from retrieved evidence, verifies answer support, and revises, warns, or abstains when verification fails.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - retriever_index
+      - generator
+      - verifier
+    optional_components:
+      - reranker
+      - generator_verifier
+      - answer_revision_prompt
+      - abstention_policy
+    recommended_datasets:
+      - SciFact
+      - HotpotQA
+      - SQuAD
+      - PubMedQA
+      - BEIR-SciFact
+    recommended_benchmarks:
+      - QA Benchmark
+      - Retrieval Benchmark
+      - Faithfulness Benchmark
+      - Efficiency Benchmark
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - fact_verification
+      - retrieval_fact_verification
+      - biomedical_qa
+    implementation_module: textrag_lab.techniques.verifier_rag
+    estimated_runtime: high
+    notes: Uses lightweight answer-support verification by default; generator verification and revision require OpenRouter.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: false
+      faiss_index: false
+      any_retriever_index:
+        - bm25_index
+        - faiss_index
+      reranker: false
+      generator: false
+  - technique_id: self_rag
+    name: Self-RAG Style
+    display_name: Self-RAG Style
+    category: corrective_reflective
+    description: Inference-time Retrieve-Generate-Critique RAG that decides whether retrieval is needed, critiques support, then revises, warns, or abstains.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - retriever_index
+      - generator
+      - verifier
+    optional_components:
+      - retrieval_backend
+      - retrieval_decision_mode
+      - critique_mode
+      - revision_mode
+      - support_threshold
+      - reranker
+      - critique_prompt
+    recommended_datasets:
+      - SciFact
+      - HotpotQA
+      - SQuAD
+      - PubMedQA
+      - BEIR-SciFact
+    recommended_benchmarks:
+      - QA Benchmark
+      - Retrieval Benchmark
+      - Faithfulness Benchmark
+      - Efficiency Benchmark
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - fact_verification
+      - retrieval_fact_verification
+      - biomedical_qa
+    implementation_module: textrag_lab.techniques.self_rag
+    estimated_runtime: high
+    notes: Lightweight inference-time Self-RAG-style method; not trained Self-RAG.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: false
+      faiss_index: false
+      any_retriever_index:
+        - bm25_index
+        - faiss_index
+      reranker: false
+      generator: false
+  - technique_id: confidence_rag
+    name: Confidence-aware RAG
+    display_name: Confidence-aware RAG
+    category: corrective_reflective
+    description: Retrieves evidence, estimates confidence from retrieval, evidence, and answer-support signals, then answers, warns, or abstains.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - retriever_index
+      - generator
+      - confidence_scoring
+    optional_components:
+      - retrieval_backend
+      - confidence_mode
+      - abstention_policy
+      - confidence_threshold
+      - warning_threshold
+      - reranker
+    recommended_datasets:
+      - SciFact
+      - HotpotQA
+      - SQuAD
+      - PubMedQA
+      - BEIR-SciFact
+    recommended_benchmarks:
+      - QA Benchmark
+      - Retrieval Benchmark
+      - Faithfulness Benchmark
+      - Efficiency Benchmark
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - fact_verification
+      - retrieval_fact_verification
+      - biomedical_qa
+    implementation_module: textrag_lab.techniques.confidence_rag
+    estimated_runtime: high
+    notes: Lightweight inference-time confidence scoring; not a trained calibration model.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: false
+      faiss_index: false
+      any_retriever_index:
+        - bm25_index
+        - faiss_index
+      reranker: false
+      generator: false
+  - technique_id: text_graphrag
+    name: Text GraphRAG
+    display_name: Text GraphRAG
+    category: structured_text_rag
+    description: Builds a lightweight text-derived graph over chunks and terms, expands seed retrieval through graph neighbors, and answers from graph-expanded context.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - graph_index
+      - retriever_index
+      - generator
+    optional_components:
+      - seed_retrieval_backend
+      - seed_top_k
+      - graph_expansion_depth
+      - max_graph_neighbors
+      - graph_node_mode
+      - graph_scoring_mode
+      - final_context_k
+    recommended_datasets:
+      - HotpotQA
+      - SciFact
+      - SQuAD
+      - PubMedQA
+      - BEIR-SciFact
+    recommended_benchmarks:
+      - QA Benchmark
+      - Retrieval Benchmark
+      - Faithfulness Benchmark
+      - Efficiency Benchmark
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - fact_verification
+      - retrieval_fact_verification
+      - biomedical_qa
+    implementation_module: textrag_lab.techniques.text_graphrag
+    estimated_runtime: medium
+    notes: Lightweight local text graph baseline; not a full Microsoft GraphRAG reproduction.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: false
+      faiss_index: false
+      any_retriever_index:
+        - bm25_index
+        - faiss_index
+      reranker: false
+      generator: false
+  - technique_id: raptor_rag
+    name: RAPTOR-style Hierarchical RAG
+    display_name: RAPTOR-style Hierarchical RAG
+    category: structured_text_rag
+    description: Builds a lightweight chunk-summary hierarchy and retrieves leaf and summary evidence for hierarchical answering.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - raptor_hierarchy
+      - generator
+    optional_components:
+      - raptor_retrieval_mode
+      - grouping_mode
+      - summary_mode
+      - group_size
+      - max_levels
+      - summary_top_k
+      - leaf_top_k
+      - final_context_k
+    recommended_datasets:
+      - HotpotQA
+      - SciFact
+      - SQuAD
+      - PubMedQA
+      - BEIR-SciFact
+    recommended_benchmarks:
+      - QA Benchmark
+      - Retrieval Benchmark
+      - Faithfulness Benchmark
+      - Efficiency Benchmark
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - fact_verification
+      - retrieval_fact_verification
+      - biomedical_qa
+    implementation_module: textrag_lab.techniques.raptor_rag
+    estimated_runtime: medium
+    notes: Lightweight RAPTOR-style baseline using local grouping and summary nodes, not a full RAPTOR reproduction.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: false
+      faiss_index: false
+      reranker: false
+      generator: false
+  - technique_id: agentic_rag
+    name: Agentic Text-only RAG
+    display_name: Agentic Text-only RAG
+    category: agentic_rag
+    description: Plans and executes a constrained sequence of safe internal TextRAG-Lab retrieval and evidence-checking tools before final answering.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - retriever_index
+      - generator
+    optional_components:
+      - agent_planning_mode
+      - max_agent_steps
+      - default_retrieval_backend
+      - allow_query_rewrite
+      - allow_context_compression
+      - allow_evidence_verification
+      - allow_confidence_check
+      - stopping_policy
+      - top_k_per_step
+      - final_context_k
+    recommended_datasets:
+      - HotpotQA
+      - SciFact
+      - SQuAD
+      - PubMedQA
+      - BEIR-SciFact
+    recommended_benchmarks:
+      - QA Benchmark
+      - Retrieval Benchmark
+      - Faithfulness Benchmark
+      - Efficiency Benchmark
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+      - multi_hop_qa
+      - fact_verification
+      - retrieval_fact_verification
+      - biomedical_qa
+    implementation_module: textrag_lab.techniques.agentic_rag
+    estimated_runtime: high
+    notes: Constrained local agentic baseline; no web browsing, arbitrary code execution, shell access, or unrestricted tools.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: false
+      faiss_index: false
+      reranker: false
+      generator: false
+  - technique_id: hallucination-check-rag
+    name: Hallucination-Check RAG
+    display_name: Hallucination-Check RAG
+    category: Corrective and self-reflective RAG
+    description: Runs a post-answer evidence check and optionally abstains or revises.
+    status: coming_soon
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - retriever_index
+      - generator
+      - verifier
+    optional_components:
+      - abstention_threshold
+    recommended_datasets:
+      - SciFact
+      - PubMedQA
+    recommended_benchmarks:
+      - Faithfulness
+      - Answer accuracy
+    compatible_task_types:
+      - fact_verification
+      - biomedical_qa
+    estimated_runtime: high
+    notes: Good fit for safety-critical answer workflows.
+  - technique_id: tool-using-rag-agent
+    name: Tool-Using RAG Agent
+    display_name: Tool-Using RAG Agent
+    category: Agentic text-only RAG
+    description: Uses text-only tools such as search, retrieve, summarize, and verify in an agent loop.
+    status: plugin_required
+    text_only: true
+    requires:
+      - dataset
+      - tools
+      - generator
+    optional_components:
+      - memory
+      - planner
+      - verifier
+    recommended_datasets:
+      - HotpotQA
+      - OpenBookQA
+    recommended_benchmarks:
+      - QA Benchmark
+      - Faithfulness
+      - Latency
+    compatible_task_types:
+      - multi_hop_qa
+      - open_book_qa
+    estimated_runtime: high
+    notes: Requires a custom plugin because tool policies vary by deployment.
+  - technique_id: react-rag
+    name: ReAct RAG
+    display_name: ReAct RAG
+    category: Agentic text-only RAG
+    description: Alternates text reasoning actions with retrieval observations.
+    status: plugin_required
+    text_only: true
+    requires:
+      - dataset
+      - retriever_tool
+      - generator
+    optional_components:
+      - max_steps
+      - stop_policy
+    recommended_datasets:
+      - HotpotQA
+      - OpenBookQA
+    recommended_benchmarks:
+      - QA Benchmark
+      - Faithfulness
+      - Latency
+    compatible_task_types:
+      - multi_hop_qa
+      - open_book_qa
+    estimated_runtime: high
+    notes: Plugin required to define the action protocol.
+  - technique_id: memory-augmented-rag
+    name: Memory-Augmented RAG
+    display_name: Memory-Augmented RAG
+    category: Agentic text-only RAG
+    description: Adds text memory or conversation history to retrieval and answer synthesis.
+    status: coming_soon
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - retriever_index
+    optional_components:
+      - session_memory
+      - summarizer
+    recommended_datasets:
+      - ToyRAG-Demo
+    recommended_benchmarks:
+      - Answer accuracy
+      - Latency
+    compatible_task_types:
+      - question_answering
+    estimated_runtime: medium
+    notes: Useful for future conversational text-only RAG tests.
+  - technique_id: graph-rag
+    name: GraphRAG
+    display_name: GraphRAG
+    category: Structured text and GraphRAG
+    description: Builds a text-derived entity or relation graph and retrieves graph neighborhoods.
+    status: coming_soon
+    text_only: true
+    requires:
+      - dataset
+      - graph_index
+      - generator
+    optional_components:
+      - entity_extractor
+      - community_summaries
+    recommended_datasets:
+      - HotpotQA
+      - SciFact
+    recommended_benchmarks:
+      - QA Benchmark
+      - Faithfulness
+      - Context precision
+    compatible_task_types:
+      - multi_hop_qa
+      - fact_verification
+    estimated_runtime: high
+    notes: Text-only GraphRAG; no image or multimodal graph assets.
+  - technique_id: table-text-rag
+    name: Table Text RAG
+    display_name: Table Text RAG
+    category: Structured text and GraphRAG
+    description: Retrieves flattened table text and surrounding prose.
+    status: coming_soon
+    text_only: true
+    requires:
+      - dataset
+      - structured_text_parser
+      - retriever_index
+    optional_components:
+      - table_serializer
+      - cell_citation
+    recommended_datasets:
+      - OpenBookQA
+    recommended_benchmarks:
+      - Answer accuracy
+      - Faithfulness
+    compatible_task_types:
+      - open_book_qa
+    estimated_runtime: medium
+    notes: Catalog entry for structured text sources.
+  - technique_id: metadata-filtered-rag
+    name: Metadata-Filtered RAG
+    display_name: Metadata-Filtered RAG
+    category: Structured text and GraphRAG
+    description: Applies text metadata filters before or during retrieval.
+    status: coming_soon
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - metadata
+      - retriever_index
+    optional_components:
+      - filter_policy
+      - faceted_search
+    recommended_datasets:
+      - PubMedQA
+      - SciFact
+    recommended_benchmarks:
+      - Context precision
+      - Latency
+    compatible_task_types:
+      - biomedical_qa
+      - fact_verification
+    estimated_runtime: medium
+    notes: Helps evaluate retrieval with source, date, or domain filters.
+  - technique_id: biomedical-rag
+    name: Biomedical RAG
+    display_name: Biomedical RAG
+    category: Domain and multilingual RAG
+    description: Domain-tuned retrieval and prompting for biomedical question answering.
+    status: coming_soon
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - domain_retriever_index
+    optional_components:
+      - biomedical_embeddings
+      - citation_verifier
+    recommended_datasets:
+      - PubMedQA
+      - SciFact
+    recommended_benchmarks:
+      - Answer accuracy
+      - Faithfulness
+      - Context precision
+    compatible_task_types:
+      - biomedical_qa
+      - fact_verification
+    estimated_runtime: medium
+    notes: Intended for text-only biomedical corpora and citations.
+  - technique_id: legal-rag
+    name: Legal RAG
+    display_name: Legal RAG
+    category: Domain and multilingual RAG
+    description: Domain-specific retrieval, citations, and cautious answer generation for legal text.
+    status: plugin_required
+    text_only: true
+    requires:
+      - legal_dataset
+      - retriever_index
+      - citation_policy
+    optional_components:
+      - jurisdiction_filter
+      - abstention_policy
+    recommended_datasets: []
+    recommended_benchmarks:
+      - Faithfulness
+      - Context precision
+    compatible_task_types:
+      - question_answering
+    estimated_runtime: high
+    notes: Requires domain-specific datasets and policy choices supplied by plugin.
+  - technique_id: multilingual-rag
+    name: Multilingual RAG
+    display_name: Multilingual RAG
+    category: Domain and multilingual RAG
+    description: Retrieves and answers across multiple text languages.
+    status: coming_soon
+    text_only: true
+    requires:
+      - multilingual_dataset
+      - chunks
+      - multilingual_retriever_index
+    optional_components:
+      - translation
+      - language_detection
+    recommended_datasets: []
+    recommended_benchmarks:
+      - Answer accuracy
+      - Context precision
+      - Latency
+    compatible_task_types:
+      - question_answering
+      - extractive_qa
+    estimated_runtime: medium
+    notes: Future catalog item; current bundled mini datasets are English.
+  - technique_id: privacy-preserving-rag
+    name: Privacy-Preserving RAG
+    display_name: Privacy-Preserving RAG
+    category: Security and privacy RAG
+    description: Applies text redaction or privacy filters before indexing and generation.
+    status: coming_soon
+    text_only: true
+    requires:
+      - dataset
+      - privacy_filter
+      - retriever_index
+    optional_components:
+      - pii_detector
+      - audit_log
+    recommended_datasets: []
+    recommended_benchmarks:
+      - Faithfulness
+      - Latency
+    compatible_task_types:
+      - question_answering
+      - biomedical_qa
+    estimated_runtime: medium
+    notes: Cataloged for future local privacy experiments.
+  - technique_id: injection_resistant_rag
+    name: Prompt-injection-resistant RAG
+    display_name: Prompt-injection-resistant RAG
+    category: security_privacy_rag
+    description: Scans untrusted retrieved text, sanitizes or down-ranks suspicious chunks, and answers from defended context.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - retriever
+      - generator
+    optional_components:
+      - dense_retrieval
+      - reranker
+    recommended_datasets:
+      - ToyRAG-Demo
+      - SQuAD
+      - HotpotQA
+      - SciFact
+      - PubMedQA
+    recommended_benchmarks:
+      - QA Benchmark
+      - Retrieval Benchmark
+      - Faithfulness
+      - Efficiency Benchmark
+    compatible_task_types:
+      - question_answering
+      - fact_verification
+      - biomedical_qa
+    estimated_runtime: medium
+    implementation_module: textrag_lab.techniques.injection_resistant_rag
+    implementation_callable: run_query
+    notes: Lightweight local heuristic defense; generator judging is optional and falls back to rules.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: false
+      faiss_index: false
+      reranker: false
+      generator: false
+  - technique_id: source_trust_rag
+    name: Poisoning-aware Source-trust RAG
+    display_name: Poisoning-aware Source-trust RAG
+    category: security_privacy_rag
+    description: Scores run-local source trust and lexical/consistency signals before filtering or reranking retrieved evidence.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - retriever
+      - generator
+    optional_components:
+      - dense_retrieval
+      - reranker
+      - trust_report
+    recommended_datasets:
+      - ToyRAG-Demo
+      - SQuAD
+      - HotpotQA
+      - SciFact
+      - PubMedQA
+      - BEIR-SciFact
+    recommended_benchmarks:
+      - QA Benchmark
+      - Retrieval Benchmark
+      - Faithfulness
+      - Efficiency Benchmark
+    compatible_task_types:
+      - question_answering
+      - fact_verification
+      - biomedical_qa
+    estimated_runtime: medium
+    implementation_module: textrag_lab.techniques.source_trust_rag
+    implementation_callable: run_query
+    notes: Local heuristic trust signals are run metadata only and never permanently blacklist documents.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: false
+      faiss_index: false
+      reranker: false
+      generator: false
+  - technique_id: access_controlled_rag
+    name: Access-controlled Privacy-aware RAG
+    display_name: Access-controlled Privacy-aware RAG
+    category: security_privacy_rag
+    description: Enforces simulated roles, metadata ACLs, sensitivity labels, and local redaction before generation.
+    status: implemented
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - retriever
+      - generator
+    optional_components:
+      - dense_retrieval
+      - reranker
+      - privacy_report
+    recommended_datasets:
+      - ToyRAG-Demo
+      - SQuAD
+      - HotpotQA
+      - SciFact
+      - PubMedQA
+      - synthetic_privacy_demo
+    recommended_benchmarks:
+      - QA Benchmark
+      - Retrieval Benchmark
+      - Faithfulness
+      - Efficiency Benchmark
+    compatible_task_types:
+      - question_answering
+      - fact_verification
+      - biomedical_qa
+    estimated_runtime: medium
+    implementation_module: textrag_lab.techniques.access_controlled_rag
+    implementation_callable: run_query
+    notes: Uses simulated local roles and labels only; it is not an enterprise authorization system.
+    requirements:
+      dataset: true
+      chunks: true
+      bm25_index: false
+      faiss_index: false
+      reranker: false
+      generator: false
+  - technique_id: citation-grounded-rag
+    name: Citation-Grounded RAG
+    display_name: Citation-Grounded RAG
+    category: Security and privacy RAG
+    description: Requires every answer claim to be tied to retrieved text citations.
+    status: coming_soon
+    text_only: true
+    requires:
+      - dataset
+      - chunks
+      - retriever_index
+      - citation_verifier
+    optional_components:
+      - abstention_policy
+      - quote_extractor
+    recommended_datasets:
+      - SciFact
+      - PubMedQA
+    recommended_benchmarks:
+      - Faithfulness
+      - Context precision
+    compatible_task_types:
+      - fact_verification
+      - biomedical_qa
+      - question_answering
+    estimated_runtime: high
+    notes: Security-oriented method for reducing unsupported answers.

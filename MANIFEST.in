@@ -1,0 +1,9 @@
+include LICENSE CITATION.cff CHANGELOG.md REPRODUCIBILITY.md RELEASE_CHECKLIST.md USER_MANUAL.md app.py
+include requirements*.txt pytest.ini .coveragerc
+recursive-include registry *.yaml
+recursive-include configs *.yaml
+exclude configs/*copy.yaml
+exclude configs/user_settings.yaml
+recursive-include scripts *.py *.md
+recursive-include docs *.md
+recursive-include tests *.py *.jsonl *.tsv *.json

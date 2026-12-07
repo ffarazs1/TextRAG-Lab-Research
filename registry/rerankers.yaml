@@ -1,0 +1,41 @@
+rerankers:
+  - id: none
+    display_name: None
+    provider: local
+    status: implemented
+    local_or_api: local
+    estimated_size: none
+    recommended_for:
+      - no reranking
+      - baseline experiments
+    notes: Disables reranking.
+  - id: cross-encoder/ms-marco-MiniLM-L-6-v2
+    display_name: MS MARCO MiniLM CrossEncoder
+    provider: SentenceTransformers
+    status: implemented
+    local_or_api: local
+    estimated_size: 90 MB
+    recommended_for:
+      - Rerank-RAG
+      - relevance reranking
+    notes: Current default reranker.
+  - id: BAAI/bge-reranker-base
+    display_name: BGE Reranker Base
+    provider: SentenceTransformers
+    status: coming_soon
+    local_or_api: local
+    estimated_size: 1.1 GB
+    recommended_for:
+      - stronger reranking
+      - dense retrieval reranking
+    notes: Registry entry only; reranker loader currently targets CrossEncoder defaults.
+  - id: llm-as-reranker
+    display_name: LLM-as-reranker
+    provider: configurable
+    status: coming_soon
+    local_or_api: api_or_local
+    estimated_size: depends on model
+    recommended_for:
+      - pairwise reranking
+      - listwise reranking
+    notes: Requires future LLM reranking implementation.

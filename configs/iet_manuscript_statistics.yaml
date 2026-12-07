@@ -1,0 +1,14 @@
+schema_version: 1
+family_definition_source: Author clarification on 2026-11-20 of manuscript Table 5; prospective registration is not established.
+family_scope: dataset
+datasets: [squad, hotpotqa]
+expected_queries: 3000
+bootstrap_seed: 20250806
+bootstrap_resamples: 10000
+bootstrap_provenance: Manuscript specifies 10000 resamples (author Phase 3 brief); retain the earlier analysis seed, distinct from experiment seed 20260806. Not a claim of preregistration.
+contrasts:
+  - {id: bm25_no_rag_f1, new_system: BM25-RAG, baseline: No-RAG, metric: token_f1}
+  - {id: dense_bm25_f1, new_system: Dense-RAG, baseline: BM25-RAG, metric: token_f1}
+  - {id: hybrid_dense_f1, new_system: Hybrid-RAG, baseline: Dense-RAG, metric: token_f1}
+  - {id: hybrid_dense_recall5, new_system: Hybrid-RAG, baseline: Dense-RAG, metric: recall_at_k}
+  - {id: rerank_hybrid_recall5, new_system: Rerank-RAG, baseline: Hybrid-RAG, metric: recall_at_k}

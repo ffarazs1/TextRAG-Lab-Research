@@ -1,0 +1,154 @@
+name: Python CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    name: Python 3.12 release gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-lock-py312.txt
+
+      - name: Check installed dependency consistency
+        run: python -m pip check
+
+      - name: Compile sources
+        run: python -m compileall app.py src scripts tests
+
+      - name: Validate citation metadata
+        run: |
+          cffconvert --validate -i CITATION.cff
+          python scripts/validate_citation_cff.py CITATION.cff
+
+      - name: Run tests with coverage
+        run: |
+          coverage run -m pytest
+          coverage report --fail-under=15
+          coverage xml -o coverage-whole.xml
+          coverage report \
+            --include="src/textrag_lab/core/*,src/textrag_lab/datasets/status.py,src/textrag_lab/datasets/validity.py,src/textrag_lab/datasets/toyrag_demo.py,src/textrag_lab/evaluation/*,src/textrag_lab/reporting/*,scripts/audit_dataset_validity.py,scripts/backfill_dataset_validity.py,scripts/build_release_archive.py,scripts/validate_citation_cff.py,scripts/write_release_checksums.py" \
+            --fail-under=40
+          coverage xml \
+            --include="src/textrag_lab/core/*,src/textrag_lab/datasets/status.py,src/textrag_lab/datasets/validity.py,src/textrag_lab/datasets/toyrag_demo.py,src/textrag_lab/evaluation/*,src/textrag_lab/reporting/*,scripts/audit_dataset_validity.py,scripts/backfill_dataset_validity.py,scripts/build_release_archive.py,scripts/validate_citation_cff.py,scripts/write_release_checksums.py" \
+            -o coverage-core.xml
+
+      - name: Run tiny dataset validity audit
+        run: |
+          python scripts/audit_dataset_validity.py \
+            --project-root tests/fixtures/dataset_validity \
+            --datasets tiny_fixture \
+            --modes demo \
+            --output-dir /tmp/textrag-dataset-audit
+
+      - name: Demonstrate deterministic replay and resume
+        run: |
+          python scripts/reproducibility_demo.py --output-dir /tmp/textrag-replay-demo
+          python scripts/validate_capabilities.py --output-dir /tmp/textrag-capabilities
+
+      - name: Upload reproducibility evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reproducibility-evidence
+          path: |
+            /tmp/textrag-replay-demo
+            /tmp/textrag-capabilities
+
+      - name: Build and inspect release archive
+        run: |
+          python scripts/build_release_archive.py --inspect
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          archive = Path("dist/textrag-lab-v0.1.0-source.zip")
+          forbidden = {"datasets", "runs", "indexes", "chunks", "plugins", ".venv", "dist", "htmlcov", "build"}
+          secret_names = {".env", ".env.local"}
+          with zipfile.ZipFile(archive) as zf:
+              names = zf.namelist()
+          violations = []
+          for name in names:
+              parts = name.split("/")
+              top = parts[1] if len(parts) > 1 else ""
+              leaf = parts[-1]
+              if top in forbidden or leaf in secret_names or leaf.endswith((".pem", ".key", ".pyc")):
+                  violations.append(name)
+          assert "textrag-lab-v0.1.0/LICENSE" in names
+          assert "textrag-lab-v0.1.0/CITATION.cff" in names
+          assert not violations, violations
+          print(f"Archive members: {len(names)}")
+          PY
+
+      - name: Build wheel and sdist
+        run: |
+          python -m build --sdist --wheel
+          python scripts/write_release_checksums.py dist
+
+      - name: Upload dist artifacts
+        if: always() && hashFiles('dist/*') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-dist-python-3.12
+          path: |
+            dist/*
+          if-no-files-found: error
+
+      - name: Upload coverage XML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml-python-3.12
+          path: |
+            coverage-whole.xml
+            coverage-core.xml
+
+      - name: Upload release checksums
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-checksums
+          path: |
+            dist/*.sha256
+            dist/SHA256SUMS
+
+  clean-install:
+    name: Clean wheel install
+    runs-on: ubuntu-latest
+    needs: build-test
+
+    steps:
+      - name: Download dist artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: release-dist-python-3.12
+          path: dist
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install wheel in clean environment
+        run: |
+          python -m venv /tmp/textrag-install-check
+          /tmp/textrag-install-check/bin/python -m pip install --no-cache-dir --upgrade pip
+          /tmp/textrag-install-check/bin/python -m pip install --no-cache-dir dist/*.whl
+          /tmp/textrag-install-check/bin/python -m pip check
+          /tmp/textrag-install-check/bin/python -c "import textrag_lab; assert textrag_lab.__version__ == '0.1.0', textrag_lab.__version__; print(textrag_lab.__version__)"
+          /tmp/textrag-install-check/bin/python -m zipfile -e dist/textrag-lab-v0.1.0-source.zip /tmp/textrag-source
+          cd /tmp
+          /tmp/textrag-install-check/bin/python /tmp/textrag-source/textrag-lab-v0.1.0/scripts/validate_installed_release.py --workspace /tmp/textrag-wheel-smoke
